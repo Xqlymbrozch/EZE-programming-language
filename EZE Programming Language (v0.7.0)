@@ -1,0 +1,312 @@
+EZE Programming Language (v0.7.0)
+"Code naturally. Program like writing plain English sentences with a full stop."
+1. About the Creator
+Creator & Author: Arfan (GitHub: @xbrozch)
+Project Repository: https://github.com/xbrozch/eze
+2. Core Features & Characteristics
+Zero Mandatory Symbols: No semicolons, curly braces, or assignment symbols (=). Code consists of pure English words and a period (.).
+Optional Quoted Strings ("..."): Allows strings with spaces, dots, or special punctuation without conflicting with variables.
+Strict BODMAS / PEMDAS Math: Accurate calculation precedence with decimals (point), negative numbers (minus), and grouping (group ... ungroup).
+Multi-Paradigm Core: Supports Procedural programming, Functions (Define / Call), Modules (Use), Lists, Nested Objects, and Dynamic Property Access (keys of).
+Advanced Networking: Built-in HTTP Web Server and a real-time internet API REST client (Fetch).
+2D & 3D Graphics Engine: Integrated canvas rendering for 2D platformers/arcade games and a real perspective 3D renderer (Add canvas3d, Draw box, Set camera).
+Dual Execution Modes: Run dynamically via the Native Rust Interpreter or compile into independent standalone Linux binaries (eze build) and Windows .exe files (eze build-win) with an integrated Mark-and-Sweep Garbage Collector.
+3. Complete Syntax & Keyword Guide
+Comments
+Comments are written using the Note keyword at the beginning of a line.
+Text
+Note This is a single-line comment explaining the code.
+Set score to 0.
+Variables & Data Assignment
+Text
+Set age to 21.
+Set pi to 3 point 14.
+Set debt to minus 500.
+Set username to "Arfan".
+Set plain_text to text hello world.
+Set current_age to value of age.
+Input & Output
+Text
+Say "Welcome to the system!".
+Say "Enter your name:".
+Ask user_name.
+Say "Enter your lucky number:".
+Ask number user_num.
+Show user_name.
+Show user_num.
+Arithmetic & BODMAS Math
+Text
+Set a to 10 plus 5 times 2.             Note Evaluates as 10 + (5 * 2) = 20
+Set b to group 10 plus 5 ungroup times 2. Note Evaluates as (10 + 5) * 2 = 30
+Set rem to 17 modulo 5.                 Note Remainder = 2
+
+Add 10 to score.
+Subtract 5 from score.
+Multiply score by 2.
+Divide score by 4.
+Conditions & Logic
+Text
+Set score to 85.
+
+If score is greater than 79 and score is less than 101 then.
+    Say "Grade A Plus".
+Otherwise if score is greater than 49 then.
+    Say "Passed".
+Otherwise.
+    Say "Failed".
+End if.
+Loops & Iteration
+Text
+Repeat 3 times.
+    Say "Looping...".
+End loop.
+
+Set i to 0.
+While i is less than 5 do.
+    Add 1 to i.
+    If i is 2 then.
+        Skip.
+    End if.
+    Show i.
+End loop.
+
+Create list items with "Apple" and "Banana".
+For each item in items.
+    Show item.
+End loop.
+Functions & Modules
+Text
+Define add_numbers with x and y.
+    Set sum to x plus y.
+    Give back sum.
+End function.
+
+Call add_numbers with 10 and 20 into total.
+Show total.
+Lists, Objects & JSON
+Text
+Create list tasks.
+Put "Learn Rust" into tasks.
+Put "Build EZE" into tasks.
+Show size of tasks.
+Show item 1 of tasks.
+Replace item 1 of tasks with "Master EZE".
+Remove item 2 from tasks.
+
+Create object user.
+Set name of user to "Arfan".
+Set role of user to "Admin".
+Show name of user.
+
+Make json from user into json_str.
+Show json_str.
+Parse json json_str into restored_user.
+Error Handling
+Text
+Try.
+    Load file missing_db into config.
+On file error.
+    Say "File not found. Using defaults.".
+    Show last_error.
+On math error.
+    Say "Math error encountered.".
+End try.
+Web Server & Internet Client
+Text
+Try.
+    Fetch site jsonplaceholder typicode com path todos 1 into raw_data.
+    Parse json raw_data into todo.
+    Show title of todo.
+On net error.
+    Say "Network offline.".
+End try.
+
+Define home_page.
+    Give back "Hello from EZE Web Server!".
+End function.
+
+Start server on port 8080 using home_page.
+4. Step-by-Step Guide: How to Build Games in EZE
+Building a graphical 2D game in EZE requires structuring your script into 4 main phases: Window Initialization, State Variables, Control Handlers, and the Game Loop (On tick).
+Step 1: Open Window & Add Canvas
+Every GUI or game app begins by opening a window and declaring a canvas where sprites will be drawn.
+Text
+Open window "My Awesome Game" size 500 by 600.
+Add label hud saying "Score: 0".
+Add canvas game_board size 440 by 340.
+Add button "Left" calling move_left.
+Add button "Right" calling move_right.
+Add button "Restart" calling restart_game.
+Step 2: Define Controls & Game Logic
+Create functions for button clicks and keyboard events (move_left, move_right, restart_game).
+Text
+Set player_x to 220.
+Set score to 0.
+
+Define move_left.
+    Subtract 20 from player_x.
+    If player_x is less than 20 then.
+        Set player_x to 20.
+    End if.
+End function.
+
+Define move_right.
+    Add 20 to player_x.
+    If player_x is greater than 420 then.
+        Set player_x to 420.
+    End if.
+End function.
+Step 3: Implement the Game Loop (On tick)
+The On tick hook runs repeatedly (~20 frames per second), updating positions, checking collisions, and rendering graphics.
+Text
+Define main_loop.
+    Clear canvas.
+    Draw hero at player_x and 300.
+    Draw star at 150 and 80.
+    Set label hud to "Score: " plus score.
+End function.
+
+On tick calling main_loop.
+Show window.
+5. Complete Game Code Example (Space Dodger 2D)
+Here is a fully functional, production-ready arcade game demonstrating everything discussed above:
+Text
+Open window "EZE Space Dodger 2D" size 500 by 600.
+Add label hud_score saying "Score: 0  |  Lives: 3".
+Add canvas board size 440 by 340.
+Add button "Left" calling move_left.
+Add button "Right" calling move_right.
+Add label info_bar saying "Avoid Red Meteors and Catch Gold Stars!".
+Add button "Restart" calling restart_game.
+
+Set player_x to 220.
+Set player_y to 300.
+Set score to 0.
+Set lives to 3.
+Set game_over to 0.
+
+Create list star_xs with 80 and 200 and 340.
+Create list star_ys with 10 and 80 and 150.
+Create list bomb_xs with 140 and 280.
+Create list bomb_ys with 40 and 120.
+
+On tick calling game_loop.
+
+Define move_left.
+    If game_over is 0 then.
+        Subtract 20 from player_x.
+        If player_x is less than 20 then.
+            Set player_x to 20.
+        End if.
+    End if.
+End function.
+
+Define move_right.
+    If game_over is 0 then.
+        Add 20 to player_x.
+        If player_x is greater than 420 then.
+            Set player_x to 420.
+        End if.
+    End if.
+End function.
+
+Define restart_game.
+    Set player_x to 220.
+    Set score to 0.
+    Set lives to 3.
+    Set game_over to 0.
+    Create list star_xs with 80 and 200 and 340.
+    Create list star_ys with 10 and 80 and 150.
+    Create list bomb_xs with 140 and 280.
+    Create list bomb_ys with 40 and 120.
+    Set label info_bar to "Game restarted! Good luck!".
+    Set label hud_score to "Score: 0  |  Lives: 3".
+End function.
+
+Define game_loop.
+    If game_over is 1 then.
+        Clear canvas.
+        Draw hero at player_x and player_y.
+        Set label info_bar to "GAME OVER! Final Score: " plus score plus " - Click Restart.".
+        Give back 0.
+    End if.
+
+    Set si to 1.
+    Repeat 3 times.
+        Set sx to item si of star_xs.
+        Set sy to item si of star_ys.
+        Add 5 to sy.
+
+        Set dx to player_x minus sx.
+        If dx is less than 0 then.
+            Set dx to minus dx.
+        End if.
+
+        If sy is greater than 275 and sy is less than 325 and dx is less than 30 then.
+            Add 50 to score.
+            Set sy to 10.
+            Pick random from 30 to 410 into new_sx.
+            Replace item si of star_xs with new_sx.
+            Set label info_bar to "Caught Star! +50 Score".
+        Otherwise if sy is greater than 345 then.
+            Set sy to 10.
+            Pick random from 30 to 410 into new_sx.
+            Replace item si of star_xs with new_sx.
+        End if.
+
+        Replace item si of star_ys with sy.
+        Add 1 to si.
+    End loop.
+
+    Set bi to 1.
+    Repeat 2 times.
+        Set bx to item bi of bomb_xs.
+        Set by to item bi of bomb_ys.
+        Add 8 to by.
+
+        Set bdx to player_x minus bx.
+        If bdx is less than 0 then.
+            Set bdx to minus bdx.
+        End if.
+
+        If by is greater than 275 and by is less than 325 and bdx is less than 26 then.
+            Subtract 1 from lives.
+            Set by to 10.
+            Pick random from 30 to 410 into new_bx.
+            Replace item bi of bomb_xs with new_bx.
+            Set label info_bar to "Ouch! Hit by Meteor! -1 Life".
+            If lives is less than 1 then.
+                Set game_over to 1.
+            End if.
+        Otherwise if by is greater than 345 then.
+            Set by to 10.
+            Pick random from 30 to 410 into new_bx.
+            Replace item bi of bomb_xs with new_bx.
+        End if.
+
+        Replace item bi of bomb_ys with by.
+        Add 1 to bi.
+    End loop.
+
+    Clear canvas.
+    Draw hero at player_x and player_y.
+
+    Set si to 1.
+    Repeat 3 times.
+        Draw star at item si of star_xs and item si of star_ys.
+        Add 1 to si.
+    End loop.
+
+    Set bi to 1.
+    Repeat 2 times.
+        Draw bomb at item bi of bomb_xs and item bi of bomb_ys.
+        Add 1 to bi.
+    End loop.
+
+    Set status to "Score: " plus score.
+    Set status to status plus "  |  Lives: ".
+    Set status to status plus lives.
+    Set label hud_score to status.
+End function.
+
+Show window.
