@@ -1,0 +1,6 @@
+eze — Start interactive multi-line REPL.
+eze <file.eze> — Run an EZE program.
+eze build <file> [out] — Compile standalone Linux executable.
+eze build-win <file> [out] — Cross-compile standalone Windows .exe.
+eze --version — Show version & diagnostics.
+eze --help — Show CLI usage guide.
