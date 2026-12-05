@@ -1,0 +1,23 @@
+Note Testing Quoted Strings, Make JSON, Split, and Object Keys.
+
+Set hello to 999.
+Set strict_text to "hello".
+Set complex to "Dr. A. P. J. Abdul Kalam is from U.S.A. and goes to Dhaka!".
+Show strict_text.
+Show complex.
+
+Set csv to "Bangla,English,Math".
+Split csv by "," into subs.
+Show size of subs.
+Show item 2 of subs.
+
+Create object user.
+Set name of user to "Arfan".
+Set age of user to 21.
+
+For each k in keys of user.
+    Show k.
+End loop.
+
+Make json from user into json_out.
+Show json_out.

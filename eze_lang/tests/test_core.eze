@@ -1,0 +1,35 @@
+Note Automated test suite for EZE.
+
+Define add_nums with a and b.
+Give back a plus b.
+End.
+
+Set x to 10.
+Add 5 to x.
+Subtract 3 from x.
+Multiply x by 2.
+Divide x by 4.
+Show x.
+
+Call add_nums with 7 and 8 into sum.
+Show sum.
+
+Create list items.
+Put Alpha into items.
+Put Beta into items.
+Show size of items.
+Show item 2 of items.
+
+Create object user.
+Set role of user to Admin.
+Show role of user.
+
+For each item in items.
+Show item.
+End.
+
+If sum is equal to 15 and x is greater than 5 then.
+Say ALL_OK.
+Otherwise.
+Say FAIL.
+End.

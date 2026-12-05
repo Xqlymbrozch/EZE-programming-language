@@ -1,0 +1,78 @@
+{
+  "If Block": {
+    "prefix": "if",
+    "body": [
+      "If ${1:x is 10} then.",
+      "    $0",
+      "End if."
+    ]
+  },
+  "If Otherwise": {
+    "prefix": "ife",
+    "body": [
+      "If ${1:x is 10} then.",
+      "    $2",
+      "Otherwise.",
+      "    $0",
+      "End if."
+    ]
+  },
+  "Define Function": {
+    "prefix": "def",
+    "body": [
+      "Define ${1:my_func}.",
+      "    $0",
+      "End function."
+    ]
+  },
+  "Define With Params": {
+    "prefix": "defw",
+    "body": [
+      "Define ${1:my_func} with ${2:arg}.",
+      "    $0",
+      "End function."
+    ]
+  },
+  "For Each Loop": {
+    "prefix": "for",
+    "body": [
+      "For each ${1:item} in ${2:items}.",
+      "    $0",
+      "End loop."
+    ]
+  },
+  "Repeat Loop": {
+    "prefix": "rep",
+    "body": [
+      "Repeat ${1:5} times.",
+      "    $0",
+      "End loop."
+    ]
+  },
+  "While Loop": {
+    "prefix": "wh",
+    "body": [
+      "While ${1:x is less than 10} do.",
+      "    $0",
+      "End loop."
+    ]
+  },
+  "Try Catch": {
+    "prefix": "try",
+    "body": [
+      "Try.",
+      "    $1",
+      "On error.",
+      "    $0",
+      "End try."
+    ]
+  },
+  "Open GUI Window": {
+    "prefix": "win",
+    "body": [
+      "Open window \"${1:My EZE App}\" size ${2:480} by ${3:520}.",
+      "$0",
+      "Show window."
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "name": "eze-language",
+  "displayName": "EZE Programming Language",
+  "description": "Natural-English programming language support, snippets and highlighting for .eze files",
+  "version": "0.6.0",
+  "publisher": "xbrozch",
+  "engines": {
+    "vscode": "^1.60.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Snippets"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "eze",
+        "aliases": [
+          "EZE",
+          "eze"
+        ],
+        "extensions": [
+          ".eze"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "eze",
+        "scopeName": "source.eze",
+        "path": "./syntaxes/eze.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "eze",
+        "path": "./snippets/eze.json"
+      }
+    ]
+  }
+}

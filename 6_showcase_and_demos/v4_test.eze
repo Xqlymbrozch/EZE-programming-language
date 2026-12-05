@@ -1,0 +1,28 @@
+Note Testing EZE v0.4 Precedence, Named Ends, and GC.
+
+Define double_it with n.
+    Give back n times 2.
+End function.
+
+Set a to 10 minus 3 minus 2.
+Show a.
+
+Set b to 10 times 2 plus 3.
+Show b.
+
+Set c to 10 plus 5 times 2.
+Show c.
+
+Set d to 10 plus minus 5.
+Show d.
+
+Call double_it with 6 into res.
+If res is 12 then.
+    Say Descriptive End works.
+End if.
+
+Set count to 0.
+Repeat 5000 times.
+    Add 1 to count.
+End loop.
+Show count.

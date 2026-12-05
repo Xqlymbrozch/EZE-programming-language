@@ -1,0 +1,14 @@
+Note EZE v0.5 Live Internet HTTP Client and JSON Parser Test.
+
+Try.
+    Say Fetching live todo item from internet.
+    Fetch site jsonplaceholder typicode com path todos 1 into raw_json.
+    Parse json raw_json into todo_obj.
+    Say Title from internet API is.
+    Show title of todo_obj.
+    Say Completed status is.
+    Show completed of todo_obj.
+On net error.
+    Say Offline or network error caught safely.
+    Show last_error.
+End try.

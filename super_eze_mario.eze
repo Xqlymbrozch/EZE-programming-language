@@ -1,0 +1,448 @@
+Note ==========================================================
+Note SUPER EZE MARIO - Full 2D Side-Scrolling Platformer
+Note ==========================================================
+
+Open window "Super EZE Mario" size 540 by 620.
+Add label hud_bar saying "World 1 | Score 0 | Coins 0 | Lives 3 | Best 0".
+Add canvas world size 480 by 340.
+Add button "Left" calling move_left.
+Add button "Jump" calling do_jump.
+Add button "Right" calling move_right.
+Add label info_bar saying "Use Arrow Keys + Space (or buttons) to Reach the Flag!".
+Add button "Restart" calling restart_game.
+
+Note --- Global World & Physics State ---
+Set player_x to 90.
+Set player_y to 200.
+Set vy to 0.
+Set on_ground to 0.
+Set cam_x to 0.
+Set level to 1.
+Set score to 0.
+Set high_score to 0.
+Set coins to 0.
+Set lives to 3.
+Set game_over to 0.
+Set win to 0.
+
+Set pit_a_start to 745.
+Set pit_a_end to 845.
+Set pit_b_start to 9999.
+Set pit_b_end to 9999.
+Set flag_x to 1820.
+
+Create list plat_xs.
+Create list plat_ys.
+Set plat_count to 0.
+Create list pipe_xs.
+Create list pipe_ys.
+Set pipe_count to 0.
+Create list coin_xs.
+Create list coin_ys.
+Create list coin_got.
+Set coin_count to 0.
+Create list enemy_xs.
+Create list enemy_ys.
+Create list enemy_mins.
+Create list enemy_maxs.
+Create list enemy_dirs.
+Create list enemy_alive.
+Set enemy_count to 0.
+
+Try.
+    Load file mario_best into saved_best.
+    Set high_score to saved_best.
+On file error.
+    Set high_score to 0.
+End try.
+
+Define load_level_1.
+    Set player_x to 90.
+    Set player_y to 200.
+    Set vy to 0.
+    Set cam_x to 0.
+    Set pit_a_start to 745.
+    Set pit_a_end to 845.
+    Set pit_b_start to 9999.
+    Set pit_b_end to 9999.
+    Set flag_x to 1820.
+
+    Create list plat_xs with 260 and 380 and 620 and 795 and 1040 and 1120 and 1420 and 1500.
+    Create list plat_ys with 240 and 175 and 240 and 235 and 240 and 175 and 230 and 165.
+    Set plat_count to 8.
+
+    Create list pipe_xs with 510 and 1280.
+    Create list pipe_ys with 276 and 276.
+    Set pipe_count to 2.
+
+    Create list coin_xs with 260 and 380 and 620 and 795 and 1040 and 1120 and 1420 and 1500.
+    Create list coin_ys with 205 and 140 and 205 and 195 and 205 and 140 and 195 and 130.
+    Create list coin_got with 0 and 0 and 0 and 0 and 0 and 0 and 0 and 0.
+    Set coin_count to 8.
+
+    Create list enemy_xs with 420 and 950 and 1460 and 1680.
+    Create list enemy_ys with 291 and 291 and 291 and 291.
+    Create list enemy_mins with 310 and 880 and 1340 and 1580.
+    Create list enemy_maxs with 470 and 1220 and 1550 and 1770.
+    Create list enemy_dirs with 1 and minus 1 and 1 and minus 1.
+    Create list enemy_alive with 1 and 1 and 1 and 1.
+    Set enemy_count to 4.
+End function.
+
+Define load_level_2.
+    Set player_x to 90.
+    Set player_y to 200.
+    Set vy to 0.
+    Set cam_x to 0.
+    Set pit_a_start to 520.
+    Set pit_a_end to 620.
+    Set pit_b_start to 1120.
+    Set pit_b_end to 1220.
+    Set flag_x to 1860.
+
+    Create list plat_xs with 240 and 350 and 570 and 780 and 860 and 1170 and 1380 and 1520.
+    Create list plat_ys with 240 and 175 and 235 and 240 and 175 and 230 and 235 and 170.
+    Set plat_count to 8.
+
+    Create list pipe_xs with 460 and 1020 and 1650.
+    Create list pipe_ys with 276 and 276 and 276.
+    Set pipe_count to 3.
+
+    Create list coin_xs with 240 and 350 and 570 and 780 and 860 and 1170 and 1380 and 1520.
+    Create list coin_ys with 205 and 140 and 195 and 205 and 140 and 190 and 200 and 135.
+    Create list coin_got with 0 and 0 and 0 and 0 and 0 and 0 and 0 and 0.
+    Set coin_count to 8.
+
+    Create list enemy_xs with 350 and 740 and 920 and 1340 and 1540.
+    Create list enemy_ys with 291 and 291 and 291 and 291 and 291.
+    Create list enemy_mins with 240 and 650 and 840 and 1250 and 1420.
+    Create list enemy_maxs with 420 and 980 and 990 and 1590 and 1610.
+    Create list enemy_dirs with 1 and minus 1 and 1 and 1 and minus 1.
+    Create list enemy_alive with 1 and 1 and 1 and 1 and 1.
+    Set enemy_count to 5.
+End function.
+
+Define save_best.
+    If score is greater than high_score then.
+        Set high_score to score.
+        Save high_score to file mario_best.
+    End if.
+End function.
+
+Define update_hud.
+    Set hmsg to "World" plus level plus "| Score" plus score plus "| Coins" plus coins plus "| Lives" plus lives plus "| Best" plus high_score.
+    Set label hud_bar to hmsg.
+End function.
+
+Define move_left.
+    If game_over is 0 and win is 0 then.
+        Subtract 10 from player_x.
+        If player_x is less than 20 then.
+            Set player_x to 20.
+        End if.
+    End if.
+End function.
+
+Define move_right.
+    If game_over is 0 and win is 0 then.
+        Add 10 to player_x.
+        If player_x is greater than 1900 then.
+            Set player_x to 1900.
+        End if.
+    End if.
+End function.
+
+Define do_jump.
+    If game_over is 0 and win is 0 then.
+        If on_ground is 1 then.
+            Set vy to minus 18.
+            Set on_ground to 0.
+        End if.
+    End if.
+End function.
+
+Define restart_game.
+    Set level to 1.
+    Set score to 0.
+    Set coins to 0.
+    Set lives to 3.
+    Set game_over to 0.
+    Set win to 0.
+    Call load_level_1.
+    Call update_hud.
+    Set label info_bar to "New Game! Reach the Red Flag!".
+End function.
+
+Define hurt_mario.
+    Subtract 1 from lives.
+    If lives is less than 1 then.
+        Set game_over to 1.
+        Set label info_bar to "GAME OVER! Click Restart to play again.".
+    Otherwise.
+        Set player_x to 90.
+        Set player_y to 200.
+        Set vy to 0.
+        Set cam_x to 0.
+        Set label info_bar to "Ouch! Lost 1 Life. Keep going!".
+    End if.
+End function.
+
+Define render_world.
+    Set cam_x to player_x minus 180.
+    If cam_x is less than 0 then.
+        Set cam_x to 0.
+    End if.
+    If cam_x is greater than 1480 then.
+        Set cam_x to 1480.
+    End if.
+
+    Clear canvas.
+
+    Set gx to 32.
+    Repeat 32 times.
+        Set in_pit to 0.
+        If gx is greater than pit_a_start and gx is less than pit_a_end then.
+            Set in_pit to 1.
+        End if.
+        If gx is greater than pit_b_start and gx is less than pit_b_end then.
+            Set in_pit to 1.
+        End if.
+        If in_pit is 0 then.
+            Set sx to gx minus cam_x.
+            If sx is greater than minus 40 and sx is less than 520 then.
+                Draw ground at sx and 322.
+            End if.
+        End if.
+        Add 64 to gx.
+    End loop.
+
+    Set pi to 1.
+    Repeat plat_count times.
+        Set px to item pi of plat_xs.
+        Set py to item pi of plat_ys.
+        Set sx to px minus cam_x.
+        If sx is greater than minus 50 and sx is less than 530 then.
+            Draw brick at sx and py.
+        End if.
+        Add 1 to pi.
+    End loop.
+
+    Set qi to 1.
+    Repeat pipe_count times.
+        Set qx to item qi of pipe_xs.
+        Set qy to item qi of pipe_ys.
+        Set sx to qx minus cam_x.
+        If sx is greater than minus 50 and sx is less than 530 then.
+            Draw pipe at sx and qy.
+        End if.
+        Add 1 to qi.
+    End loop.
+
+    Set ci to 1.
+    Repeat coin_count times.
+        Set got to item ci of coin_got.
+        If got is 0 then.
+            Set cx to item ci of coin_xs.
+            Set cy to item ci of coin_ys.
+            Set sx to cx minus cam_x.
+            If sx is greater than minus 30 and sx is less than 510 then.
+                Draw coin at sx and cy.
+            End if.
+        End if.
+        Add 1 to ci.
+    End loop.
+
+    Set ei to 1.
+    Repeat enemy_count times.
+        Set alive to item ei of enemy_alive.
+        If alive is 1 then.
+            Set ex to item ei of enemy_xs.
+            Set ey to item ei of enemy_ys.
+            Set sx to ex minus cam_x.
+            If sx is greater than minus 30 and sx is less than 510 then.
+                Draw enemy at sx and ey.
+            End if.
+        End if.
+        Add 1 to ei.
+    End loop.
+
+    Set fsx to flag_x minus cam_x.
+    If fsx is greater than minus 60 and fsx is less than 540 then.
+        Draw flag at fsx and 244.
+    End if.
+
+    Set msx to player_x minus cam_x.
+    Draw mario at msx and player_y.
+End function.
+
+Define game_tick.
+    If game_over is 1 or win is 1 then.
+        Call render_world.
+        Give back 0.
+    End if.
+
+    Add 2 to vy.
+    If vy is greater than 16 then.
+        Set vy to 16.
+    End if.
+
+    Set prev_bottom to player_y plus 16.
+    Add vy to player_y.
+    Set new_bottom to player_y plus 16.
+    Set on_ground to 0.
+
+    Set over_pit to 0.
+    If player_x is greater than pit_a_start and player_x is less than pit_a_end then.
+        Set over_pit to 1.
+    End if.
+    If player_x is greater than pit_b_start and player_x is less than pit_b_end then.
+        Set over_pit to 1.
+    End if.
+
+    If over_pit is 0 and vy is greater than minus 1 and new_bottom is greater than 303 and prev_bottom is less than 318 then.
+        Set player_y to 288.
+        Set vy to 0.
+        Set on_ground to 1.
+    End if.
+
+    Set pi to 1.
+    Repeat plat_count times.
+        Set px to item pi of plat_xs.
+        Set py to item pi of plat_ys.
+        Set dx to player_x minus px.
+        If dx is less than 0 then.
+            Set dx to minus dx.
+        End if.
+        Set ptop to py minus 11.
+        If dx is less than 40 and vy is greater than minus 1 and prev_bottom is less than ptop plus 10 and new_bottom is greater than ptop minus 1 then.
+            Set player_y to ptop minus 16.
+            Set vy to 0.
+            Set on_ground to 1.
+        End if.
+        Add 1 to pi.
+    End loop.
+
+    Set qi to 1.
+    Repeat pipe_count times.
+        Set qx to item qi of pipe_xs.
+        Set qy to item qi of pipe_ys.
+        Set dx to player_x minus qx.
+        Set abs_dx to dx.
+        If abs_dx is less than 0 then.
+            Set abs_dx to minus abs_dx.
+        End if.
+        Set qtop to qy minus 28.
+        If abs_dx is less than 30 and vy is greater than minus 1 and prev_bottom is less than qtop plus 12 and new_bottom is greater than qtop minus 1 then.
+            Set player_y to qtop minus 16.
+            Set vy to 0.
+            Set on_ground to 1.
+        Otherwise if abs_dx is less than 30 and player_y is greater than qtop plus 6 then.
+            If dx is less than 0 then.
+                Set player_x to qx minus 30.
+            Otherwise.
+                Set player_x to qx plus 30.
+            End if.
+        End if.
+        Add 1 to qi.
+    End loop.
+
+    Set ci to 1.
+    Repeat coin_count times.
+        Set got to item ci of coin_got.
+        If got is 0 then.
+            Set cx to item ci of coin_xs.
+            Set cy to item ci of coin_ys.
+            Set cdx to player_x minus cx.
+            If cdx is less than 0 then.
+                Set cdx to minus cdx.
+            End if.
+            Set cdy to player_y minus cy.
+            If cdy is less than 0 then.
+                Set cdy to minus cdy.
+            End if.
+            If cdx is less than 24 and cdy is less than 24 then.
+                Replace item ci of coin_got with 1.
+                Add 1 to coins.
+                Add 50 to score.
+                Call save_best.
+                Set label info_bar to "Collected Gold Coin! +50 Score".
+            End if.
+        End if.
+        Add 1 to ci.
+    End loop.
+
+    Set ei to 1.
+    Repeat enemy_count times.
+        Set alive to item ei of enemy_alive.
+        If alive is 1 then.
+            Set ex to item ei of enemy_xs.
+            Set ey to item ei of enemy_ys.
+            Set emin to item ei of enemy_mins.
+            Set emax to item ei of enemy_maxs.
+            Set edir to item ei of enemy_dirs.
+
+            Set espd to 2 plus level.
+            Set step to espd times edir.
+            Add step to ex.
+
+            If ex is less than emin then.
+                Set ex to emin.
+                Replace item ei of enemy_dirs with 1.
+            Otherwise if ex is greater than emax then.
+                Set ex to emax.
+                Replace item ei of enemy_dirs with minus 1.
+            End if.
+            Replace item ei of enemy_xs with ex.
+
+            Set edx to player_x minus ex.
+            If edx is less than 0 then.
+                Set edx to minus edx.
+            End if.
+            Set edy to player_y minus ey.
+            If edy is less than 0 then.
+                Set edy to minus edy.
+            End if.
+
+            If edx is less than 23 and edy is less than 24 then.
+                If vy is greater than 0 and player_y is less than ey minus 3 then.
+                    Replace item ei of enemy_alive with 0.
+                    Set vy to minus 12.
+                    Add 100 to score.
+                    Call save_best.
+                    Set label info_bar to "Stomped Enemy! +100 Score".
+                Otherwise.
+                    Call hurt_mario.
+                    Call update_hud.
+                    Call render_world.
+                    Give back 0.
+                End if.
+            End if.
+        End if.
+        Add 1 to ei.
+    End loop.
+
+    If player_y is greater than 370 then.
+        Call hurt_mario.
+    End if.
+
+    If player_x is greater than flag_x minus 15 then.
+        Add 500 to score.
+        Call save_best.
+        If level is 1 then.
+            Set level to 2.
+            Call load_level_2.
+            Set label info_bar to "WORLD 1 CLEAR! Welcome to World 2!".
+        Otherwise.
+            Set win to 1.
+            Set label info_bar to "YOU WIN! All Worlds Cleared! Score:" plus score.
+        End if.
+    End if.
+
+    Call update_hud.
+    Call render_world.
+End function.
+
+On tick calling game_tick.
+Call load_level_1.
+Call update_hud.
+Show window.

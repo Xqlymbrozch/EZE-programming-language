@@ -1,0 +1,36 @@
+{
+  "scopeName": "source.eze",
+  "patterns": [
+    {
+      "name": "string.quoted.double.eze",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [
+        {
+          "name": "constant.character.escape.eze",
+          "match": "\\\\."
+        }
+      ]
+    },
+    {
+      "name": "comment.line.eze",
+      "match": "(?i)^\\s*Note\\b.*$"
+    },
+    {
+      "name": "keyword.control.eze",
+      "match": "(?i)\\b(If|Then|Otherwise|End|Repeat|Times|For|Each|In|While|Do|Define|Call|Give|Back|Use|Try|On|Error|Stop|Loop|Skip)\\b"
+    },
+    {
+      "name": "keyword.operator.eze",
+      "match": "(?i)\\b(is greater than|is less than|is equal to|is not|is|contains|has|plus|minus|times|divided by|and|or|group|ungroup|point)\\b"
+    },
+    {
+      "name": "keyword.other.eze",
+      "match": "(?i)\\b(Say|Show|Ask|Number|Set|Property|Add|Subtract|Multiply|Divide|Create|List|Object|Put|Remove|Replace|Into|Pick|Random|Save|Load|File|Fetch|Site|Local|Path|Parse|Make|Json|Split|Start|Server|Port|Saying|Using|Wait|Seconds|Clear|Screen|Get|Time|Uppercase|Lowercase|Open|Window|Label|Input|Placeholder|Button|Calling|Canvas|Tick|Draw|Popup|Info|To|From|By|With|Of|Item|Size|Length|Keys|Text|Value|At|Function)\\b"
+    },
+    {
+      "name": "constant.numeric.eze",
+      "match": "\\b[0-9]+\\b"
+    }
+  ]
+}

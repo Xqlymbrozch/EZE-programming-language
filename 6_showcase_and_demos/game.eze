@@ -1,0 +1,15 @@
+Say Welcome to EZE Age Checker.
+Say Please type your name.
+Ask user_name.
+Say Please type your age.
+Ask number user_age.
+
+If user_age is greater than 17 then.
+    Say Hello.
+    Show user_name.
+    Say You are allowed to enter.
+Otherwise.
+    Say Sorry.
+    Show user_name.
+    Say You are under 18.
+End.

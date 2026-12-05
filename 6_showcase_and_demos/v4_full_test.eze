@@ -1,0 +1,53 @@
+Use mod_a.
+Use mod_b.
+
+Say Dr. Arfan is testing EZE.
+
+Set hello to 999.
+Set msg to text hello world.
+Set num to value of hello.
+Show msg.
+Show num.
+
+Set math_res to group 10 plus 5 ungroup times 2.
+Show math_res.
+
+Set a to 1.
+Set b to 9.
+Set c to 3.
+If group a is 1 or b is 2 ungroup and c is 3 then.
+    Say Boolean grouping works.
+End if.
+
+Create list marks.
+Put 85 into marks.
+Put 98 into marks.
+Create object student.
+Set name of student to Arfan.
+Set scores of student to marks.
+Create object school.
+Set top_student of school to student.
+
+Show item 2 of scores of top_student of school.
+Set name of top_student of school to Karim.
+Show name of top_student of school.
+
+Set dyn_key to grade.
+Set property dyn_key of student to A_Plus.
+If student has grade then.
+    Get property dyn_key of student into got_grade.
+    Show got_grade.
+End if.
+
+Try.
+    Load file missing_x into tmp.
+On math error.
+    Say Should not hit math error.
+On file error.
+    Say Caught file error specifically.
+End try.
+
+Call greet from mod_a into msg_a.
+Call greet from mod_b into msg_b.
+Show msg_a.
+Show msg_b.

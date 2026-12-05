@@ -1,0 +1,3 @@
+Note Serving official EZE documentation website on localhost!
+Load file eze_website into site_html.
+Start server on port 8080 saying site_html.

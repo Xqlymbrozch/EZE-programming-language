@@ -1,0 +1,6 @@
+{
+  "comments": {
+    "lineComment": "Note"
+  },
+  "wordPattern": "[A-Za-z0-9_]+"
+}

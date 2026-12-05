@@ -1,0 +1,49 @@
+Note My first GUI Calculator App in EZE!
+
+Open window "EZE Calculator" size 440 by 500.
+Add label heading saying "Enter two numbers below".
+Add input num1 placeholder "First number".
+Add input num2 placeholder "Second number".
+Add button "Add (+)" calling do_add.
+Add button "Subtract (-)" calling do_sub.
+Add button "Multiply (*)" calling do_mul.
+Add button "Divide (/)" calling do_div.
+Add label result_box saying "Result will appear here".
+
+Define do_add.
+    Try.
+        Set ans to num1 plus num2.
+        Set label result_box to "Answer: " plus ans.
+    On error.
+        Set label result_box to "Please enter valid numbers!".
+    End try.
+End function.
+
+Define do_sub.
+    Try.
+        Set ans to num1 minus num2.
+        Set label result_box to "Answer: " plus ans.
+    On math error.
+        Set label result_box to "Please enter valid numbers!".
+    End try.
+End function.
+
+Define do_mul.
+    Try.
+        Set ans to num1 times num2.
+        Set label result_box to "Answer: " plus ans.
+    On math error.
+        Set label result_box to "Please enter valid numbers!".
+    End try.
+End function.
+
+Define do_div.
+    Try.
+        Set ans to num1 divided by num2.
+        Set label result_box to "Answer: " plus ans.
+    On math error.
+        Set label result_box to last_error.
+    End try.
+End function.
+
+Show window.

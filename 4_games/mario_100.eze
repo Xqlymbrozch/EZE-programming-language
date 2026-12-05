@@ -1,0 +1,687 @@
+Note ==========================================================
+Note SUPER EZE MARIO 100 - Professional 100-Level Edition
+Note Includes: Login/Register, 4 Worlds, Bosses, Shop & Save
+Note ==========================================================
+
+Create object accounts_db.
+Try.
+    Load file mario_accounts into accounts_db.
+On file error.
+    Create object accounts_db.
+End try.
+
+Set cur_user to "".
+Set unlocked_lv to 1.
+Set best_score to 0.
+Set total_coins to 0.
+Set level to 1.
+Set score to 0.
+Set coins to 0.
+Set lives to 3.
+Set shield to 0.
+Set player_x to 90.
+Set player_y to 200.
+Set vy to 0.
+Set on_ground to 0.
+Set cam_x to 0.
+Set game_over to 0.
+Set win_game to 0.
+
+Set pit_a_start to 600.
+Set pit_a_end to 700.
+Set pit_b_start to 1200.
+Set pit_b_end to 1300.
+Set flag_x to 1840.
+
+Create list plat_xs.
+Create list plat_ys.
+Set plat_count to 0.
+Create list pipe_xs.
+Create list pipe_ys.
+Set pipe_count to 0.
+Create list coin_xs.
+Create list coin_ys.
+Create list coin_got.
+Set coin_count to 0.
+Create list enemy_xs.
+Create list enemy_ys.
+Create list enemy_mins.
+Create list enemy_maxs.
+Create list enemy_dirs.
+Create list enemy_alive.
+Set enemy_count to 0.
+
+Set is_boss_lv to 0.
+Set boss_x to 1650.
+Set boss_y to 282.
+Set boss_dir to minus 1.
+Set boss_hp to 0.
+Set boss_alive to 0.
+
+Define save_user_progress.
+    If cur_user is not "Guest" and cur_user is not "" then.
+        If accounts_db has cur_user then.
+            Get property cur_user of accounts_db into uobj.
+            Set unlocked_lv of uobj to unlocked_lv.
+            Set best_score of uobj to best_score.
+            Set total_coins of uobj to total_coins.
+            Set property cur_user of accounts_db to uobj.
+            Save accounts_db to file mario_accounts.
+        End if.
+    End if.
+End function.
+
+Define show_login_screen.
+    Clear window.
+    Set theme "sky".
+    Add label l_hdr saying "SUPER EZE MARIO - 100 LEVELS".
+    Add label l_sub saying "Login or Register to save your progress".
+    Add input inp_user placeholder "Username".
+    Add password inp_pass placeholder "Password".
+    Add button "Login" calling do_login.
+    Add button "Register" calling do_register.
+    Add button "Play as Guest" calling do_guest.
+    Add label login_msg saying "Ready to play 100 Levels!".
+End function.
+
+Define do_register.
+    If inp_user is "" or inp_pass is "" then.
+        Set label login_msg to "Please enter both Username and Password!".
+        Give back 0.
+    End if.
+    If accounts_db has inp_user then.
+        Set label login_msg to "Username already exists! Click Login instead.".
+        Give back 0.
+    End if.
+    Create object new_acc.
+    Set password of new_acc to inp_pass.
+    Set unlocked_lv of new_acc to 1.
+    Set best_score of new_acc to 0.
+    Set total_coins of new_acc to 0.
+    Set property inp_user of accounts_db to new_acc.
+    Save accounts_db to file mario_accounts.
+
+    Set cur_user to inp_user.
+    Set unlocked_lv to 1.
+    Set best_score to 0.
+    Set total_coins to 0.
+    Call show_lobby_screen.
+End function.
+
+Define do_login.
+    If inp_user is "" or inp_pass is "" then.
+        Set label login_msg to "Enter Username and Password!".
+        Give back 0.
+    End if.
+    If accounts_db has inp_user then.
+        Get property inp_user of accounts_db into acc.
+        Set saved_p to password of acc.
+        If saved_p is equal to inp_pass then.
+            Set cur_user to inp_user.
+            Set unlocked_lv to unlocked_lv of acc.
+            Set best_score to best_score of acc.
+            Set total_coins to total_coins of acc.
+            Call show_lobby_screen.
+        Otherwise.
+            Set label login_msg to "Wrong Password! Try again.".
+        End if.
+    Otherwise.
+        Set label login_msg to "User not found! Click Register first.".
+    End if.
+End function.
+
+Define do_guest.
+    Set cur_user to "Guest".
+    Set unlocked_lv to 1.
+    Set best_score to 0.
+    Set total_coins to 0.
+    Call show_lobby_screen.
+End function.
+
+Define show_lobby_screen.
+    Clear window.
+    Set theme "sky".
+    Set hdr to "Player:" plus cur_user plus "| Unlocked:" plus unlocked_lv plus "/ 100 | Best:" plus best_score.
+    Add label m_hdr saying hdr.
+    Add label m_worlds saying "1-25 Sky | 26-50 Sunset | 51-75 Night | 76-100 Castle".
+    Set inp_level to unlocked_lv.
+    Add input inp_level placeholder "Enter Level (1 - 100)".
+    Add button "Play Selected Level" calling start_selected_level.
+    Add button "Unlock All 100 Levels (Test Mode)" calling unlock_all_levels.
+    Add button "Logout" calling show_login_screen.
+    Add label menu_msg saying "Choose any unlocked level (1 to 100) and press Play!".
+End function.
+
+Define unlock_all_levels.
+    Set unlocked_lv to 100.
+    Set inp_level to 100.
+    Call save_user_progress.
+    Set hdr to "Player:" plus cur_user plus "| Unlocked: 100 / 100 | Best:" plus best_score.
+    Set label m_hdr to hdr.
+    Set label menu_msg to "All 100 Levels Unlocked! Type 1 to 100 and Play!".
+End function.
+
+Define start_selected_level.
+    Try.
+        Set chosen to value of inp_level.
+        If chosen is less than 1 or chosen is greater than 100 then.
+            Set label menu_msg to "Please enter a level between 1 and 100!".
+            Give back 0.
+        End if.
+        If chosen is greater than unlocked_lv then.
+            Set label menu_msg to "Level locked! Beat previous levels or Unlock All.".
+            Give back 0.
+        End if.
+        Set level to chosen.
+        Set score to 0.
+        Set coins to 0.
+        Set lives to 3.
+        Set shield to 0.
+        Call open_game_screen.
+    On math error.
+        Set label menu_msg to "Please enter a valid number (1 to 100)!".
+    End try.
+End function.
+
+Define open_game_screen.
+    Clear window.
+    If level is greater than 75 then.
+        Set theme "castle".
+    Otherwise if level is greater than 50 then.
+        Set theme "night".
+    Otherwise if level is greater than 25 then.
+        Set theme "sunset".
+    Otherwise.
+        Set theme "sky".
+    End if.
+
+    Add label hud_bar saying "Loading Level...".
+    Add canvas world size 480 by 340.
+    Add button "Left" calling move_left.
+    Add button "Jump" calling do_jump.
+    Add button "Right" calling move_right.
+    Add label info_bar saying "Use Arrow Keys + Space! Boss every 10th level!".
+    Add button "Buy Shield 30c" calling buy_shield.
+    Add button "Restart Level" calling restart_level.
+    Add button "Lobby" calling show_lobby_screen.
+
+    Call build_level.
+    On tick calling game_tick.
+    Call update_hud.
+    Call render_world.
+End function.
+
+Define build_level.
+    Set player_x to 90.
+    Set player_y to 200.
+    Set vy to 0.
+    Set on_ground to 0.
+    Set cam_x to 0.
+    Set game_over to 0.
+    Set win_game to 0.
+    Set flag_x to 1840.
+
+    Set shift_a to group level times 37 ungroup modulo 180.
+    Set pit_a_start to 500 plus shift_a.
+    Set pit_a_end to pit_a_start plus 95.
+
+    Set shift_b to group level times 53 ungroup modulo 200.
+    Set pit_b_start to 1080 plus shift_b.
+    Set pit_b_end to pit_b_start plus 100.
+
+    Set b_a to pit_a_start plus 48.
+    Set b_b to pit_b_start plus 50.
+    Set p_hi to 175 minus group level modulo 3 ungroup times 5.
+    Create list plat_xs with 260 and 380 and b_a and 860 and b_b and 1420 and 1520 and 1700.
+    Create list plat_ys with 238 and p_hi and 232 and 235 and 232 and 235 and p_hi and 232.
+    Set plat_count to 8.
+
+    Set q1 to 440.
+    Set q2 to 980.
+    Set q3 to 1580.
+    Create list pipe_xs with q1 and q2 and q3.
+    Create list pipe_ys with 276 and 276 and 276.
+    Set pipe_count to 3.
+
+    Set cy_hi to p_hi minus 35.
+    Create list coin_xs with 260 and 380 and b_a and 860 and b_b and 1420 and 1520 and 1700.
+    Create list coin_ys with 202 and cy_hi and 196 and 200 and 196 and 200 and cy_hi and 196.
+    Create list coin_got with 0 and 0 and 0 and 0 and 0 and 0 and 0 and 0.
+    Set coin_count to 8.
+
+    Create list enemy_xs with 320 and 780 and 920 and 1380 and 1500 and 1720.
+    Create list enemy_ys with 291 and 291 and 291 and 291 and 291 and 291.
+    Create list enemy_mins with 220 and 720 and 820 and 1320 and 1400 and 1640.
+    Create list enemy_maxs with 390 and 840 and 940 and 1460 and 1540 and 1780.
+    Create list enemy_dirs with 1 and minus 1 and 1 and minus 1 and 1 and minus 1.
+    Create list enemy_alive with 1 and 1 and 1 and 1 and 1 and 1.
+    Set enemy_count to 3 plus group level divided by 35 ungroup.
+    If enemy_count is greater than 6 then.
+        Set enemy_count to 6.
+    End if.
+
+    Set mod10 to level modulo 10.
+    If mod10 is 0 then.
+        Set is_boss_lv to 1.
+        Set boss_x to 1680.
+        Set boss_y to 282.
+        Set boss_dir to minus 1.
+        Set boss_alive to 1.
+        If level is 100 then.
+            Set boss_hp to 5.
+            Set label info_bar to "FINAL BOSS LEVEL 100! Stomp Boss 5 times!".
+        Otherwise.
+            Set boss_hp to 3.
+            Set label info_bar to "BOSS STAGE! Stomp the Giant Boss 3 times!".
+        End if.
+    Otherwise.
+        Set is_boss_lv to 0.
+        Set boss_alive to 0.
+        Set boss_hp to 0.
+        Set label info_bar to "Level" plus level plus "- Reach the Flagpole!".
+    End if.
+End function.
+
+Define update_hud.
+    Set sh to "OFF".
+    If shield is 1 then.
+        Set sh to "ON".
+    End if.
+    Set hmsg to "Lv" plus level plus "/100 | Score" plus score plus "| Coins" plus coins plus "| Lives" plus lives plus "| Shield" plus sh.
+    Set label hud_bar to hmsg.
+End function.
+
+Define save_best.
+    If score is greater than best_score then.
+        Set best_score to score.
+    End if.
+    Call save_user_progress.
+End function.
+
+Define move_left.
+    If game_over is 0 and win_game is 0 then.
+        Subtract 11 from player_x.
+        If player_x is less than 20 then.
+            Set player_x to 20.
+        End if.
+    End if.
+End function.
+
+Define move_right.
+    If game_over is 0 and win_game is 0 then.
+        Add 11 to player_x.
+        If player_x is greater than 1900 then.
+            Set player_x to 1900.
+        End if.
+    End if.
+End function.
+
+Define do_jump.
+    If game_over is 0 and win_game is 0 then.
+        If on_ground is 1 then.
+            Set vy to minus 18.
+            Set on_ground to 0.
+        End if.
+    End if.
+End function.
+
+Define buy_shield.
+    If shield is 1 then.
+        Set label info_bar to "Shield is already active!".
+    Otherwise if coins is greater than 29 then.
+        Subtract 30 from coins.
+        Set shield to 1.
+        Call update_hud.
+        Set label info_bar to "Shield Activated! Absorbs 1 hit!".
+    Otherwise.
+        Set label info_bar to "Need 30 coins to buy Shield!".
+    End if.
+End function.
+
+Define restart_level.
+    Set lives to 3.
+    Set score to 0.
+    Call open_game_screen.
+End function.
+
+Define hurt_mario.
+    If shield is 1 then.
+        Set shield to 0.
+        Set vy to minus 12.
+        Set label info_bar to "Shield absorbed the hit!".
+        Give back 0.
+    End if.
+    Subtract 1 from lives.
+    If lives is less than 1 then.
+        Set game_over to 1.
+        Set label info_bar to "GAME OVER! Click Restart Level or Lobby.".
+    Otherwise.
+        Set player_x to 90.
+        Set player_y to 200.
+        Set vy to 0.
+        Set cam_x to 0.
+        Set label info_bar to "Ouch! Lost 1 Life. Keep going!".
+    End if.
+End function.
+
+Define render_world.
+    Set cam_x to player_x minus 180.
+    If cam_x is less than 0 then.
+        Set cam_x to 0.
+    End if.
+    If cam_x is greater than 1480 then.
+        Set cam_x to 1480.
+    End if.
+
+    Clear canvas.
+
+    Set gx to 32.
+    Repeat 32 times.
+        Set in_pit to 0.
+        If gx is greater than pit_a_start and gx is less than pit_a_end then.
+            Set in_pit to 1.
+        End if.
+        If gx is greater than pit_b_start and gx is less than pit_b_end then.
+            Set in_pit to 1.
+        End if.
+        If in_pit is 0 then.
+            Set sx to gx minus cam_x.
+            If sx is greater than minus 40 and sx is less than 520 then.
+                Draw ground at sx and 322.
+            End if.
+        End if.
+        Add 64 to gx.
+    End loop.
+
+    Set pi to 1.
+    Repeat plat_count times.
+        Set px to item pi of plat_xs.
+        Set py to item pi of plat_ys.
+        Set sx to px minus cam_x.
+        If sx is greater than minus 50 and sx is less than 530 then.
+            Draw brick at sx and py.
+        End if.
+        Add 1 to pi.
+    End loop.
+
+    Set qi to 1.
+    Repeat pipe_count times.
+        Set qx to item qi of pipe_xs.
+        Set qy to item qi of pipe_ys.
+        Set sx to qx minus cam_x.
+        If sx is greater than minus 50 and sx is less than 530 then.
+            Draw pipe at sx and qy.
+        End if.
+        Add 1 to qi.
+    End loop.
+
+    Set ci to 1.
+    Repeat coin_count times.
+        Set got to item ci of coin_got.
+        If got is 0 then.
+            Set cx to item ci of coin_xs.
+            Set cy to item ci of coin_ys.
+            Set sx to cx minus cam_x.
+            If sx is greater than minus 30 and sx is less than 510 then.
+                Draw coin at sx and cy.
+            End if.
+        End if.
+        Add 1 to ci.
+    End loop.
+
+    Set ei to 1.
+    Repeat enemy_count times.
+        Set alive to item ei of enemy_alive.
+        If alive is 1 then.
+            Set ex to item ei of enemy_xs.
+            Set ey to item ei of enemy_ys.
+            Set sx to ex minus cam_x.
+            If sx is greater than minus 30 and sx is less than 510 then.
+                Draw enemy at sx and ey.
+            End if.
+        End if.
+        Add 1 to ei.
+    End loop.
+
+    If boss_alive is 1 then.
+        Set bsx to boss_x minus cam_x.
+        If bsx is greater than minus 50 and bsx is less than 530 then.
+            Draw boss at bsx and boss_y.
+        End if.
+    End if.
+
+    Set csx to flag_x plus 65 minus cam_x.
+    If csx is greater than minus 60 and csx is less than 560 then.
+        Draw castle at csx and 264.
+    End if.
+
+    Set fsx to flag_x minus cam_x.
+    If fsx is greater than minus 60 and fsx is less than 540 then.
+        Draw flag at fsx and 244.
+    End if.
+
+    Set msx to player_x minus cam_x.
+    Draw mario at msx and player_y.
+End function.
+
+Define game_tick.
+    If game_over is 1 or win_game is 1 then.
+        Call render_world.
+        Give back 0.
+    End if.
+
+    Add 2 to vy.
+    If vy is greater than 16 then.
+        Set vy to 16.
+    End if.
+
+    Set prev_bottom to player_y plus 16.
+    Add vy to player_y.
+    Set new_bottom to player_y plus 16.
+    Set on_ground to 0.
+
+    Set over_pit to 0.
+    If player_x is greater than pit_a_start and player_x is less than pit_a_end then.
+        Set over_pit to 1.
+    End if.
+    If player_x is greater than pit_b_start and player_x is less than pit_b_end then.
+        Set over_pit to 1.
+    End if.
+
+    If over_pit is 0 and vy is greater than minus 1 and new_bottom is greater than 303 and prev_bottom is less than 318 then.
+        Set player_y to 288.
+        Set vy to 0.
+        Set on_ground to 1.
+    End if.
+
+    Set pi to 1.
+    Repeat plat_count times.
+        Set px to item pi of plat_xs.
+        Set py to item pi of plat_ys.
+        Set dx to player_x minus px.
+        If dx is less than 0 then.
+            Set dx to minus dx.
+        End if.
+        Set ptop to py minus 11.
+        If dx is less than 40 and vy is greater than minus 1 and prev_bottom is less than ptop plus 10 and new_bottom is greater than ptop minus 1 then.
+            Set player_y to ptop minus 16.
+            Set vy to 0.
+            Set on_ground to 1.
+        End if.
+        Add 1 to pi.
+    End loop.
+
+    Set qi to 1.
+    Repeat pipe_count times.
+        Set qx to item qi of pipe_xs.
+        Set qy to item qi of pipe_ys.
+        Set dx to player_x minus qx.
+        Set abs_dx to dx.
+        If abs_dx is less than 0 then.
+            Set abs_dx to minus abs_dx.
+        End if.
+        Set qtop to qy minus 28.
+        If abs_dx is less than 30 and vy is greater than minus 1 and prev_bottom is less than qtop plus 12 and new_bottom is greater than qtop minus 1 then.
+            Set player_y to qtop minus 16.
+            Set vy to 0.
+            Set on_ground to 1.
+        Otherwise if abs_dx is less than 30 and player_y is greater than qtop plus 6 then.
+            If dx is less than 0 then.
+                Set player_x to qx minus 30.
+            Otherwise.
+                Set player_x to qx plus 30.
+            End if.
+        End if.
+        Add 1 to qi.
+    End loop.
+
+    Set ci to 1.
+    Repeat coin_count times.
+        Set got to item ci of coin_got.
+        If got is 0 then.
+            Set cx to item ci of coin_xs.
+            Set cy to item ci of coin_ys.
+            Set cdx to player_x minus cx.
+            If cdx is less than 0 then.
+                Set cdx to minus cdx.
+            End if.
+            Set cdy to player_y minus cy.
+            If cdy is less than 0 then.
+                Set cdy to minus cdy.
+            End if.
+            If cdx is less than 24 and cdy is less than 24 then.
+                Replace item ci of coin_got with 1.
+                Add 10 to coins.
+                Add 10 to total_coins.
+                Add 50 to score.
+                Call save_best.
+                Set label info_bar to "Coin! +10c and +50 Score".
+            End if.
+        End if.
+        Add 1 to ci.
+    End loop.
+
+    Set espd to 2 plus group level divided by 25 ungroup.
+    Set ei to 1.
+    Repeat enemy_count times.
+        Set alive to item ei of enemy_alive.
+        If alive is 1 then.
+            Set ex to item ei of enemy_xs.
+            Set ey to item ei of enemy_ys.
+            Set emin to item ei of enemy_mins.
+            Set emax to item ei of enemy_maxs.
+            Set edir to item ei of enemy_dirs.
+
+            Set step to espd times edir.
+            Add step to ex.
+            If ex is less than emin then.
+                Set ex to emin.
+                Replace item ei of enemy_dirs with 1.
+            Otherwise if ex is greater than emax then.
+                Set ex to emax.
+                Replace item ei of enemy_dirs with minus 1.
+            End if.
+            Replace item ei of enemy_xs with ex.
+
+            Set edx to player_x minus ex.
+            If edx is less than 0 then.
+                Set edx to minus edx.
+            End if.
+            Set edy to player_y minus ey.
+            If edy is less than 0 then.
+                Set edy to minus edy.
+            End if.
+
+            If edx is less than 23 and edy is less than 24 then.
+                If vy is greater than 0 and player_y is less than ey minus 3 then.
+                    Replace item ei of enemy_alive with 0.
+                    Set vy to minus 12.
+                    Add 100 to score.
+                    Call save_best.
+                    Set label info_bar to "Stomped Enemy! +100 Score".
+                Otherwise.
+                    Call hurt_mario.
+                    Call update_hud.
+                    Call render_world.
+                    Give back 0.
+                End if.
+            End if.
+        End if.
+        Add 1 to ei.
+    End loop.
+
+    If boss_alive is 1 then.
+        Set bstep to 3 times boss_dir.
+        Add bstep to boss_x.
+        If boss_x is less than 1540 then.
+            Set boss_x to 1540.
+            Set boss_dir to 1.
+        Otherwise if boss_x is greater than 1790 then.
+            Set boss_x to 1790.
+            Set boss_dir to minus 1.
+        End if.
+
+        Set bdx to player_x minus boss_x.
+        If bdx is less than 0 then.
+            Set bdx to minus bdx.
+        End if.
+        Set bdy to player_y minus boss_y.
+        If bdy is less than 0 then.
+            Set bdy to minus bdy.
+        End if.
+
+        If bdx is less than 32 and bdy is less than 32 then.
+            If vy is greater than 0 and player_y is less than boss_y minus 8 then.
+                Subtract 1 from boss_hp.
+                Set vy to minus 15.
+                Add 200 to score.
+                If boss_hp is less than 1 then.
+                    Set boss_alive to 0.
+                    Add 1000 to score.
+                    Set label info_bar to "BOSS DEFEATED! Reach the Flagpole!".
+                Otherwise.
+                    Set label info_bar to "BOSS HIT! Remaining HP:" plus boss_hp.
+                End if.
+                Call save_best.
+            Otherwise.
+                Call hurt_mario.
+                Call update_hud.
+                Call render_world.
+                Give back 0.
+            End if.
+        End if.
+    End if.
+
+    If player_y is greater than 370 then.
+        Call hurt_mario.
+    End if.
+
+    If player_x is greater than flag_x minus 15 then.
+        If boss_alive is 1 then.
+            Set player_x to flag_x minus 16.
+            Set label info_bar to "Defeat the Boss before touching the Flag!".
+        Otherwise.
+            Add 500 to score.
+            If level is less than 100 then.
+                Add 1 to level.
+                If level is greater than unlocked_lv then.
+                    Set unlocked_lv to level.
+                End if.
+                Call save_best.
+                Call open_game_screen.
+                Give back 0.
+            Otherwise.
+                Set win_game to 1.
+                Call save_best.
+                Set label info_bar to "LEGENDARY VICTORY! All 100 Levels Cleared! Score:" plus score.
+            End if.
+        End if.
+    End if.
+
+    Call update_hud.
+    Call render_world.
+End function.
+
+Open window "Super EZE Mario 100" size 540 by 680.
+Call show_login_screen.
+Show window.

@@ -1,0 +1,12 @@
+Note My first dynamic web server in EZE!
+
+Set visits to 0.
+Set site_name to Welcome to EZE Web App.
+
+Define handle_request.
+    Add 1 to visits.
+    Set msg to site_name plus visitor number.
+    Give back msg plus visits.
+End.
+
+Start server on port 8080 using handle_request.

@@ -1,0 +1,19 @@
+Use math_lib.
+
+Create object student.
+Set name of student to Arfan.
+Set score of student to 95.
+
+Call welcome_user with name of student.
+Say Student score is.
+Show score of student.
+
+Create list subjects.
+Put Bangla into subjects.
+Put English into subjects.
+Put Coding into subjects.
+
+Say Enrolled subjects are.
+For each sub in subjects.
+    Show sub.
+End.

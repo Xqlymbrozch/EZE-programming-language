@@ -1,0 +1,26 @@
+Note Welcome to EZE version 1 full program demo.
+
+Define calculate_bonus with salary and extra.
+    Set total to salary plus extra.
+    Give back total.
+End.
+
+Create list names.
+Put Karim into names.
+Put Rahim into names.
+
+Say First person in list is.
+Show item 1 of names.
+Say Total people in list.
+Show size of names.
+
+Set base to 1000.
+Call calculate_bonus with base and 500 into final_salary.
+
+If final_salary is greater than 1200 and base is 1000 then.
+    Say Bonus approved.
+    Show final_salary.
+    Save final_salary to file report.
+Otherwise.
+    Say No bonus.
+End.

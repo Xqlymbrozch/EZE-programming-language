@@ -1,0 +1,103 @@
+Note EZE 2D GUI Game - Star Catcher!
+
+Open window "EZE Star Catcher Game" size 480 by 620.
+Add label score_lbl saying "Score: 0  |  Lives: 3".
+Add canvas board size 420 by 340.
+Add button "Left" calling move_left.
+Add button "Right" calling move_right.
+Add button "Restart" calling restart_game.
+
+Set player_x to 210.
+Set player_y to 300.
+Set star_x to 150.
+Set star_y to 20.
+Set bomb_x to 320.
+Set bomb_y to 0.
+Set score to 0.
+Set lives to 3.
+Set game_over to 0.
+
+On tick calling game_loop.
+
+Define move_left.
+    If game_over is 0 then.
+        If player_x is greater than 30 then.
+            Subtract 25 from player_x.
+        End if.
+    End if.
+End function.
+
+Define move_right.
+    If game_over is 0 then.
+        If player_x is less than 390 then.
+            Add 25 to player_x.
+        End if.
+    End if.
+End function.
+
+Define restart_game.
+    Set player_x to 210.
+    Set star_y to 20.
+    Pick random from 30 to 390 into star_x.
+    Set bomb_y to 0.
+    Pick random from 30 to 390 into bomb_x.
+    Set score to 0.
+    Set lives to 3.
+    Set game_over to 0.
+    Set label score_lbl to "Score: 0  |  Lives: 3".
+End function.
+
+Define game_loop.
+    If game_over is 1 then.
+        Clear canvas.
+        Draw hero at player_x and player_y.
+        Set label score_lbl to "GAME OVER! Final Score: " plus score.
+        Give back 0.
+    End if.
+
+    Add 6 to star_y.
+    Add 8 to bomb_y.
+
+    Set dx to player_x minus star_x.
+    If dx is less than 0 then.
+        Set dx to minus dx.
+    End if.
+    If star_y is greater than 275 and star_y is less than 325 and dx is less than 32 then.
+        Add 10 to score.
+        Set star_y to 15.
+        Pick random from 30 to 390 into star_x.
+    End if.
+    If star_y is greater than 345 then.
+        Set star_y to 15.
+        Pick random from 30 to 390 into star_x.
+    End if.
+
+    Set bdx to player_x minus bomb_x.
+    If bdx is less than 0 then.
+        Set bdx to minus bdx.
+    End if.
+    If bomb_y is greater than 275 and bomb_y is less than 325 and bdx is less than 28 then.
+        Subtract 1 from lives.
+        Set bomb_y to 0.
+        Pick random from 30 to 390 into bomb_x.
+        If lives is less than 1 then.
+            Set game_over to 1.
+        End if.
+    End if.
+    If bomb_y is greater than 345 then.
+        Set bomb_y to 0.
+        Pick random from 30 to 390 into bomb_x.
+    End if.
+
+    Clear canvas.
+    Draw hero at player_x and player_y.
+    Draw star at star_x and star_y.
+    Draw bomb at bomb_x and bomb_y.
+
+    Set status to "Score: " plus score.
+    Set status to status plus " | Lives: ".
+    Set status to status plus lives.
+    Set label score_lbl to status.
+End function.
+
+Show window.

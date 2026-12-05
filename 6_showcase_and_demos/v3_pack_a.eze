@@ -1,0 +1,38 @@
+Note Testing EZE v0.3 Pack A features.
+
+Set price to 10 point 5.
+Add 2 point 5 to price.
+Divide price by 2.
+Show price.
+
+Set temp to minus 5.
+Add 10 to temp.
+Show temp.
+
+Set msg to hello eze world.
+Make msg uppercase.
+Show msg.
+Show length of msg.
+
+If msg contains EZE then.
+    Say Keyword found.
+End.
+
+Set i to 0.
+While i is less than 5 do.
+    Add 1 to i.
+    If i is 2 then.
+        Skip.
+    End.
+    If i is 4 then.
+        Stop loop.
+    End.
+    Show i.
+End.
+
+Try.
+    Load file missing_data into dummy.
+On error.
+    Say Error caught safely.
+    Show last_error.
+End.

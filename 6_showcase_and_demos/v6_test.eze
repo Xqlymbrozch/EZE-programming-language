@@ -1,0 +1,16 @@
+Note Testing EZE v0.6 Otherwise if and One-line List.
+
+Create list fruits with "Apple" and "Mango" and "Banana".
+Show size of fruits.
+Show item 2 of fruits.
+
+Set score to 72.
+If score is greater than 79 then.
+    Say Grade A_Plus.
+Otherwise if score is greater than 69 then.
+    Say Grade A.
+Otherwise if score is greater than 49 then.
+    Say Passed.
+Otherwise.
+    Say Failed.
+End if.

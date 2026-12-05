@@ -1,0 +1,4 @@
+Define welcome_user with person_name.
+    Say Welcome to EZE v2.
+    Show person_name.
+End.

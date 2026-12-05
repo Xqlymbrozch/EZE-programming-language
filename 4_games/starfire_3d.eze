@@ -1,0 +1,288 @@
+Note ==========================================================
+Note STARFIRE 3D: HYPER RACER - High-Speed 3D Highway Game!
+Note Powered by EZE Language v0.7.0 3D Engine
+Note ==========================================================
+
+Open window "Starfire 3D: Hyper Racer" size 540 by 660.
+Set theme "night".
+Add label hud_top saying "Speed 60 kmh | Score 0 | Fuel 100% | Shields 3".
+Add canvas3d race_canvas size 480 by 360.
+Add button "Left" calling lane_left.
+Add button "Jump" calling jump_ship.
+Add button "Right" calling lane_right.
+Add label log_bar saying "Dodge Red Barriers, Grab Gold Cores! Use Arrow Keys or Space.".
+Add button "Restart" calling restart_racer.
+
+Note --- Player Ship & Physics ---
+Set ship_x to 0.
+Set target_x to 0.
+Set ship_y to 18.
+Set vy to 0.
+Set ship_z to 0.
+
+Set speed to 14.
+Set score to 0.
+Set fuel to 100.
+Set shields to 3.
+Set best_score to 0.
+Set game_over to 0.
+
+Try.
+    Load file starfire_best into saved_best.
+    Set best_score to saved_best.
+On file error.
+    Set best_score to 0.
+End try.
+
+Note --- 4 Incoming Obstacles (Red Hazard Blocks) ---
+Create list obs_xs with minus 80 and 80 and 0 and minus 80.
+Create list obs_zs with 220 and 360 and 500 and 640.
+Create list obs_types with 1 and 1 and 1 and 1.
+
+Note --- 2 Golden Fuel Cores ---
+Create list core_xs with 0 and 80.
+Create list core_zs with 300 and 580.
+Create list core_got with 0 and 0.
+
+Note --- 6 Highway Side Pylon Markers ---
+Create list post_zs with 50 and 150 and 250 and 350 and 450 and 550.
+
+Define lane_left.
+    If game_over is 0 then.
+        If target_x is greater than minus 70 then.
+            Subtract 80 from target_x.
+        End if.
+    End if.
+End function.
+
+Define lane_right.
+    If game_over is 0 then.
+        If target_x is less than 70 then.
+            Add 80 to target_x.
+        End if.
+    End if.
+End function.
+
+Define jump_ship.
+    If game_over is 0 and ship_y is less than 20 then.
+        Set vy to 17.
+    End if.
+End function.
+
+Define save_high_score.
+    If score is greater than best_score then.
+        Set best_score to score.
+        Save best_score to file starfire_best.
+    End if.
+End function.
+
+Define restart_racer.
+    Set ship_x to 0.
+    Set target_x to 0.
+    Set ship_y to 18.
+    Set vy to 0.
+    Set speed to 14.
+    Set score to 0.
+    Set fuel to 100.
+    Set shields to 3.
+    Set game_over to 0.
+    Create list obs_xs with minus 80 and 80 and 0 and minus 80.
+    Create list obs_zs with 220 and 360 and 500 and 640.
+    Create list core_xs with 0 and 80.
+    Create list core_zs with 300 and 580.
+    Create list core_got with 0 and 0.
+    Set label log_bar to "Engines Ignited! Go Go Go!".
+End function.
+
+Define racer_tick.
+    If game_over is 1 then.
+        Give back 0.
+    End if.
+
+    Note Smooth Lane Interpolation
+    Set diff_x to target_x minus ship_x.
+    If diff_x is not 0 then.
+        Set step_x to diff_x divided by 2.
+        Add step_x to ship_x.
+    End if.
+
+    Note Jump & Gravity
+    Subtract 2 from vy.
+    Add vy to ship_y.
+    If ship_y is less than 18 then.
+        Set ship_y to 18.
+        Set vy to 0.
+    End if.
+
+    Note Fuel depletion & Score increment
+    Add 1 to score.
+    Call save_high_score.
+    Set tick_mod to score modulo 25.
+    If tick_mod is 0 then.
+        Subtract 1 from fuel.
+        If fuel is less than 1 then.
+            Set game_over to 1.
+            Set label log_bar to "OUT OF FUEL! Final Score: " plus score plus " - Click Restart!".
+        End if.
+    End if.
+
+    Note Difficulty scaling (speed increases gradually)
+    Set spd_mod to score modulo 150.
+    If spd_mod is 0 and speed is less than 26 then.
+        Add 1 to speed.
+    End if.
+
+    Note Move Side Pylons
+    Set pi to 1.
+    Repeat 6 times.
+        Set pz to item pi of post_zs.
+        Subtract speed from pz.
+        If pz is less than minus 50 then.
+            Add 600 to pz.
+        End if.
+        Replace item pi of post_zs with pz.
+        Add 1 to pi.
+    End loop.
+
+    Note Move & Collide Obstacles
+    Set oi to 1.
+    Repeat 4 times.
+        Set oz to item oi of obs_zs.
+        Set ox to item oi of obs_xs.
+        Subtract speed from oz.
+
+        Note Collision Check with Player Ship
+        If oz is greater than minus 20 and oz is less than 25 then.
+            Set cdx to ship_x minus ox.
+            If cdx is less than 0 then.
+                Set cdx to minus cdx.
+            End if.
+            If cdx is less than 35 and ship_y is less than 34 then.
+                Subtract 1 from shields.
+                Set oz to minus 60.
+                Set label log_bar to "HAZARD IMPACT! -1 Shield!".
+                If shields is less than 1 then.
+                    Set game_over to 1.
+                    Set label log_bar to "SHIP DESTROYED! Final Score: " plus score plus " - Click Restart!".
+                End if.
+            End if.
+        End if.
+
+        Note Recycle Obstacle to the Horizon
+        If oz is less than minus 50 then.
+            Set oz to 600 plus group oi times 30 ungroup.
+            Pick random from 1 to 3 into lane_pick.
+            If lane_pick is 1 then.
+                Set ox to minus 80.
+            Otherwise if lane_pick is 2 then.
+                Set ox to 0.
+            Otherwise.
+                Set ox to 80.
+            End if.
+            Replace item oi of obs_xs with ox.
+        End if.
+
+        Replace item oi of obs_zs with oz.
+        Add 1 to oi.
+    End loop.
+
+    Note Move & Collect Gold Fuel Cores
+    Set ci to 1.
+    Repeat 2 times.
+        Set cz to item ci of core_zs.
+        Set cx to item ci of core_xs.
+        Set cgot to item ci of core_got.
+        Subtract speed from cz.
+
+        If cgot is 0 and cz is greater than minus 25 and cz is less than 25 then.
+            Set cdx to ship_x minus cx.
+            If cdx is less than 0 then.
+                Set cdx to minus cdx.
+            End if.
+            If cdx is less than 35 then.
+                Replace item ci of core_got with 1.
+                Add 150 to score.
+                Add 25 to fuel.
+                If fuel is greater than 100 then.
+                    Set fuel to 100.
+                End if.
+                Call save_high_score.
+                Set label log_bar to "ENERGY CORE COLLECTED! +150 Score & +25% Fuel!".
+            End if.
+        End if.
+
+        If cz is less than minus 50 then.
+            Set cz to 620 plus group ci times 80 ungroup.
+            Pick random from 1 to 3 into clane.
+            If clane is 1 then.
+                Set cx to minus 80.
+            Otherwise if clane is 2 then.
+                Set cx to 0.
+            Otherwise.
+                Set cx to 80.
+            End if.
+            Replace item ci of core_xs with cx.
+            Replace item ci of core_got with 0.
+        End if.
+
+        Replace item ci of core_zs with cz.
+        Add 1 to ci.
+    End loop.
+
+    Note Camera Follow
+    Set cam_follow_x to ship_x divided by 4.
+    Set camera at cam_follow_x and 68 and minus 120 angle 0.
+
+    Note 3D Scene Rendering
+    Clear 3d.
+
+    Note 3D Road Bed (Dark Asphalt)
+    Draw box at 0 and 0 and 260 size 260 and 6 and 700 color "dark".
+
+    Note 3D Side Neon Pylons
+    Set pi to 1.
+    Repeat 6 times.
+        Set pz to item pi of post_zs.
+        Draw box at minus 135 and 20 and pz size 10 and 40 and 10 color "cyan".
+        Draw box at 135 and 20 and pz size 10 and 40 and 10 color "cyan".
+        Draw box at 0 and 1 and pz size 6 and 2 and 35 color "white".
+        Add 1 to pi.
+    End loop.
+
+    Note Draw 3D Obstacles (Red Cyber Cubes)
+    Set oi to 1.
+    Repeat 4 times.
+        Set oz to item oi of obs_zs.
+        Set ox to item oi of obs_xs.
+        If oz is greater than minus 40 and oz is less than 650 then.
+            Draw box at ox and 20 and oz size 42 and 36 and 42 color "red".
+        End if.
+        Add 1 to oi.
+    End loop.
+
+    Note Draw 3D Energy Cores (Gold Power Crystals)
+    Set ci to 1.
+    Repeat 2 times.
+        Set cz to item ci of core_zs.
+        Set cx to item ci of core_xs.
+        Set cgot to item ci of core_got.
+        If cgot is 0 and cz is greater than minus 40 and cz is less than 650 then.
+            Draw box at cx and 22 and cz size 24 and 24 and 24 color "gold".
+        End if.
+        Add 1 to ci.
+    End loop.
+
+    Note Draw Player's 3D Spacecraft (Cockpit + Wings + Jet Thruster)
+    Draw box at ship_x and ship_y and ship_z size 28 and 18 and 42 color "blue".
+    Draw box at ship_x and ship_y and ship_z size 64 and 5 and 22 color "cyan".
+    Set jet_z to ship_z minus 20.
+    Draw box at ship_x and ship_y and jet_z size 14 and 10 and 10 color "orange".
+
+    Note Update HUD Display
+    Set disp_speed to speed times 4.
+    Set top_info to "Speed" plus disp_speed plus "kmh | Score" plus score plus "| Fuel" plus fuel plus "% | Shields" plus shields.
+    Set label hud_top to top_info.
+End function.
+
+On tick calling racer_tick.
+Show window.

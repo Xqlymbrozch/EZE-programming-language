@@ -1,0 +1,301 @@
+Note ==========================================================
+Note EZE Galaxy Odyssey - Complex Multi-System 2D RPG Game
+Note ==========================================================
+
+Open window "EZE Galaxy Odyssey RPG" size 520 by 720.
+Add label hud_top saying "Lv 1 | Score 0 | Best 0 | Combo x1".
+Add label hud_stats saying "HP 3 | Shield OFF | Coins 0 | Speed 22".
+Add canvas arena size 460 by 340.
+Add button "Left" calling move_left.
+Add button "Right" calling move_right.
+Add label shop_lbl saying "Upgrade Shop".
+Add button "Shield 30c" calling buy_shield.
+Add button "Speed 40c" calling buy_speed.
+Add button "Heal 25c" calling buy_heal.
+Add label sys_lbl saying "System and Save Data".
+Add button "Save" calling save_game.
+Add button "Load" calling load_game.
+Add button "Restart" calling restart_game.
+Add label event_log saying "Catch Gold Stars and avoid Red Meteors!".
+
+Set player_x to 230.
+Set player_y to 300.
+Set score to 0.
+Set high_score to 0.
+Set coins to 0.
+Set hp to 3.
+Set max_hp to 5.
+Set shield to 0.
+Set speed to 22.
+Set level to 1.
+Set xp to 0.
+Set combo to 1.
+Set game_over to 0.
+
+Create list star_xs with 70 and 180 and 300 and 400.
+Create list star_ys with 20 and 95 and 45 and 150.
+Create list bomb_xs with 120 and 245 and 360.
+Create list bomb_ys with 0 and 70 and 130.
+
+Try.
+    Load file galaxy_best into saved_best.
+    Set high_score to saved_best.
+On file error.
+    Set high_score to 0.
+End try.
+
+On tick calling game_tick.
+
+Define update_hud.
+    Set top_msg to "Lv" plus level plus "| Score" plus score plus "| Best" plus high_score plus "| Combo x" plus combo.
+    Set label hud_top to top_msg.
+
+    Set sh_txt to "OFF".
+    If shield is 1 then.
+        Set sh_txt to "ON".
+    End if.
+    Set st_msg to "HP" plus hp plus "| Shield" plus sh_txt plus "| Coins" plus coins plus "| Speed" plus speed.
+    Set label hud_stats to st_msg.
+End function.
+
+Define check_level_up.
+    Set old_lv to level.
+    If xp is greater than 249 then.
+        Set level to 5.
+    Otherwise if xp is greater than 159 then.
+        Set level to 4.
+    Otherwise if xp is greater than 89 then.
+        Set level to 3.
+    Otherwise if xp is greater than 39 then.
+        Set level to 2.
+    Otherwise.
+        Set level to 1.
+    End if.
+
+    If level is greater than old_lv then.
+        Set label event_log to "LEVEL UP! Reached Level" plus level.
+    End if.
+End function.
+
+Define check_best_score.
+    If score is greater than high_score then.
+        Set high_score to score.
+        Save high_score to file galaxy_best.
+    End if.
+End function.
+
+Define move_left.
+    If game_over is 0 then.
+        Subtract speed from player_x.
+        If player_x is less than 24 then.
+            Set player_x to 24.
+        End if.
+    End if.
+End function.
+
+Define move_right.
+    If game_over is 0 then.
+        Add speed to player_x.
+        If player_x is greater than 436 then.
+            Set player_x to 436.
+        End if.
+    End if.
+End function.
+
+Define buy_shield.
+    If game_over is 1 then.
+        Set label event_log to "Game Over! Click Restart first.".
+        Give back 0.
+    End if.
+    If shield is 1 then.
+        Set label event_log to "Shield is already active!".
+    Otherwise if coins is greater than 29 then.
+        Subtract 30 from coins.
+        Set shield to 1.
+        Set label event_log to "Energy Shield Activated!".
+        Call update_hud.
+    Otherwise.
+        Set label event_log to "Need 30 coins for Shield!".
+    End if.
+End function.
+
+Define buy_speed.
+    If game_over is 1 then.
+        Set label event_log to "Game Over! Click Restart first.".
+        Give back 0.
+    End if.
+    If speed is greater than 49 then.
+        Set label event_log to "Speed is already MAX!".
+    Otherwise if coins is greater than 39 then.
+        Subtract 40 from coins.
+        Add 8 to speed.
+        Set label event_log to "Thrusters Upgraded! Speed increased.".
+        Call update_hud.
+    Otherwise.
+        Set label event_log to "Need 40 coins for Speed!".
+    End if.
+End function.
+
+Define buy_heal.
+    If game_over is 1 then.
+        Set label event_log to "Game Over! Click Restart first.".
+        Give back 0.
+    End if.
+    If hp is greater than 4 then.
+        Set label event_log to "HP is already FULL!".
+    Otherwise if coins is greater than 24 then.
+        Subtract 25 from coins.
+        Add 1 to hp.
+        Set label event_log to "Repaired hull! +1 HP restored.".
+        Call update_hud.
+    Otherwise.
+        Set label event_log to "Need 25 coins to Heal!".
+    End if.
+End function.
+
+Define save_game.
+    Create object save_data.
+    Set player_x of save_data to player_x.
+    Set score of save_data to score.
+    Set coins of save_data to coins.
+    Set hp of save_data to hp.
+    Set shield of save_data to shield.
+    Set speed of save_data to speed.
+    Set level of save_data to level.
+    Set xp of save_data to xp.
+    Set combo of save_data to combo.
+    Save save_data to file galaxy_save.
+    Set label event_log to "Game Progress Saved to galaxy_save!".
+End function.
+
+Define load_game.
+    Try.
+        Load file galaxy_save into loaded.
+        Set player_x to player_x of loaded.
+        Set score to score of loaded.
+        Set coins to coins of loaded.
+        Set hp to hp of loaded.
+        Set shield to shield of loaded.
+        Set speed to speed of loaded.
+        Set level to level of loaded.
+        Set xp to xp of loaded.
+        Set combo to combo of loaded.
+        Set game_over to 0.
+        Call update_hud.
+        Set label event_log to "Saved Game Loaded Successfully!".
+    On file error.
+        Set label event_log to "No saved game found yet!".
+    End try.
+End function.
+
+Define restart_game.
+    Set player_x to 230.
+    Set score to 0.
+    Set coins to 0.
+    Set hp to 3.
+    Set shield to 0.
+    Set speed to 22.
+    Set level to 1.
+    Set xp to 0.
+    Set combo to 1.
+    Set game_over to 0.
+    Create list star_xs with 70 and 180 and 300 and 400.
+    Create list star_ys with 20 and 95 and 45 and 150.
+    Create list bomb_xs with 120 and 245 and 360.
+    Create list bomb_ys with 0 and 70 and 130.
+    Call update_hud.
+    Set label event_log to "New Odyssey Started! Good luck!".
+End function.
+
+Define game_tick.
+    If game_over is 1 then.
+        Clear canvas.
+        Draw hero at player_x and player_y.
+        Set label event_log to "GAME OVER! Score:" plus score plus "- Click Restart or Load.".
+        Give back 0.
+    End if.
+
+    Set star_spd to 4 plus level.
+    Set bomb_spd to 5 plus level times 2.
+    Clear canvas.
+    Draw hero at player_x and player_y.
+
+    Set si to 1.
+    Repeat 4 times.
+        Set sx to item si of star_xs.
+        Set sy to item si of star_ys.
+        Add star_spd to sy.
+
+        Set dx to player_x minus sx.
+        If dx is less than 0 then.
+            Set dx to minus dx.
+        End if.
+
+        If sy is greater than 275 and sy is less than 325 and dx is less than 32 then.
+            Set gain to 10 times combo.
+            Add gain to score.
+            Add 10 to coins.
+            Add 10 to xp.
+            If combo is less than 5 then.
+                Add 1 to combo.
+            End if.
+            Call check_level_up.
+            Call check_best_score.
+            Set sy to 10.
+            Pick random from 30 to 430 into new_sx.
+            Replace item si of star_xs with new_sx.
+        Otherwise if sy is greater than 345 then.
+            Set combo to 1.
+            Set sy to 10.
+            Pick random from 30 to 430 into new_sx.
+            Replace item si of star_xs with new_sx.
+        End if.
+
+        Replace item si of star_ys with sy.
+        Draw star at sx and sy.
+        Add 1 to si.
+    End loop.
+
+    Set bi to 1.
+    Repeat 3 times.
+        Set bx to item bi of bomb_xs.
+        Set by to item bi of bomb_ys.
+        Add bomb_spd to by.
+
+        Set bdx to player_x minus bx.
+        If bdx is less than 0 then.
+            Set bdx to minus bdx.
+        End if.
+
+        If by is greater than 275 and by is less than 325 and bdx is less than 28 then.
+            Set by to 0.
+            Pick random from 30 to 430 into new_bx.
+            Replace item bi of bomb_xs with new_bx.
+
+            If shield is 1 then.
+                Set shield to 0.
+                Set label event_log to "Shield absorbed a Meteor hit!".
+            Otherwise.
+                Subtract 1 from hp.
+                Set combo to 1.
+                Set label event_log to "HIT by Meteor! -1 HP!".
+                If hp is less than 1 then.
+                    Set game_over to 1.
+                End if.
+            End if.
+        Otherwise if by is greater than 345 then.
+            Set by to 0.
+            Pick random from 30 to 430 into new_bx.
+            Replace item bi of bomb_xs with new_bx.
+        End if.
+
+        Replace item bi of bomb_ys with by.
+        Draw bomb at bx and by.
+        Add 1 to bi.
+    End loop.
+
+    Call update_hud.
+End function.
+
+Call update_hud.
+Show window.

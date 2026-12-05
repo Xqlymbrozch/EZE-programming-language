@@ -1,0 +1,177 @@
+Note ==========================================================
+Note EZE 3D TREASURE QUEST - Real 3D Game in EZE v0.7.0!
+Note ==========================================================
+
+Open window "EZE 3D Treasure Quest" size 540 by 650.
+Add label hud3d saying "Score: 0 | Gems: 0/4 | Lives: 3".
+Add canvas3d world3d size 480 by 350.
+Add button "Left" calling turn_left.
+Add button "Forward" calling go_forward.
+Add button "Backward" calling go_backward.
+Add button "Right" calling turn_right.
+Add label ctrl_lbl saying "WASD / Arrow Keys + Space to Jump!".
+Add button "Jump" calling jump_3d.
+Add button "Restart" calling reset_3d.
+
+Set px to 0.
+Set py to 20.
+Set pz to 0.
+Set vy to 0.
+Set yaw to 0.
+Set score to 0.
+Set gems_got to 0.
+Set lives to 3.
+Set game_over to 0.
+
+Create list gem_xs with 0 and 160 and minus 150 and 120.
+Create list gem_zs with 180 and 240 and 140 and minus 140.
+Create list gem_alive with 1 and 1 and 1 and 1.
+
+Set mon_x to 0.
+Set mon_z to 260.
+Set mon_dir to 1.
+
+Define turn_left.
+    Subtract 7 from yaw.
+End function.
+
+Define turn_right.
+    Add 7 to yaw.
+End function.
+
+Define go_forward.
+    If game_over is 0 then.
+        Step forward px and pz angle yaw by 12.
+        If px is greater than 260 then. Set px to 260. End if.
+        If px is less than minus 260 then. Set px to minus 260. End if.
+        If pz is greater than 260 then. Set pz to 260. End if.
+        If pz is less than minus 260 then. Set pz to minus 260. End if.
+    End if.
+End function.
+
+Define go_backward.
+    If game_over is 0 then.
+        Step forward px and pz angle yaw by minus 10.
+        If px is greater than 260 then. Set px to 260. End if.
+        If px is less than minus 260 then. Set px to minus 260. End if.
+        If pz is greater than 260 then. Set pz to 260. End if.
+        If pz is less than minus 260 then. Set pz to minus 260. End if.
+    End if.
+End function.
+
+Define jump_3d.
+    If game_over is 0 and py is less than 22 then.
+        Set vy to 16.
+    End if.
+End function.
+
+Define reset_3d.
+    Set px to 0.
+    Set py to 20.
+    Set pz to 0.
+    Set vy to 0.
+    Set yaw to 0.
+    Set score to 0.
+    Set gems_got to 0.
+    Set lives to 3.
+    Set game_over to 0.
+    Create list gem_alive with 1 and 1 and 1 and 1.
+    Set label ctrl_lbl to "WASD / Arrow Keys + Space to Jump!".
+End function.
+
+Define tick_3d.
+    If game_over is 1 then.
+        Give back 0.
+    End if.
+
+    Note 3D Gravity
+    Subtract 2 from vy.
+    Add vy to py.
+    If py is less than 20 then.
+        Set py to 20.
+        Set vy to 0.
+    End if.
+
+    Note Move 3D Monster
+    Set mstep to 4 times mon_dir.
+    Add mstep to mon_x.
+    If mon_x is greater than 200 then. Set mon_dir to minus 1. End if.
+    If mon_x is less than minus 200 then. Set mon_dir to 1. End if.
+
+    Note Gem Collection
+    Set gi to 1.
+    Repeat 4 times.
+        Set al to item gi of gem_alive.
+        If al is 1 then.
+            Set gx to item gi of gem_xs.
+            Set gz to item gi of gem_zs.
+            Set dx to px minus gx.
+            If dx is less than 0 then. Set dx to minus dx. End if.
+            Set dz to pz minus gz.
+            If dz is less than 0 then. Set dz to minus dz. End if.
+            If dx is less than 32 and dz is less than 32 and py is less than 55 then.
+                Replace item gi of gem_alive with 0.
+                Add 1 to gems_got.
+                Add 100 to score.
+                Set label ctrl_lbl to "Collected 3D Gold Gem! +100".
+                If gems_got is 4 then.
+                    Add 500 to score.
+                    Set label ctrl_lbl to "ALL GEMS COLLECTED! YOU WIN! Click Restart!".
+                    Set game_over to 1.
+                End if.
+            End if.
+        End if.
+        Add 1 to gi.
+    End loop.
+
+    Note Monster Collision
+    Set mdx to px minus mon_x.
+    If mdx is less than 0 then. Set mdx to minus mdx. End if.
+    Set mdz to pz minus mon_z.
+    If mdz is less than 0 then. Set mdz to minus mdz. End if.
+    If mdx is less than 28 and mdz is less than 28 and py is less than 42 then.
+        Subtract 1 from lives.
+        Set px to 0.
+        Set pz to 0.
+        Set label ctrl_lbl to "Hit by 3D Monster! -1 Life!".
+        If lives is less than 1 then.
+            Set game_over to 1.
+            Set label ctrl_lbl to "GAME OVER! Click Restart!".
+        End if.
+    End if.
+
+    Note Third-Person 3D Follow Camera
+    Set cx to px.
+    Set cz to pz.
+    Step forward cx and cz angle yaw by minus 145.
+    Set cy to py plus 85.
+    Set camera at cx and cy and cz angle yaw.
+
+    Note Render 3D World
+    Clear 3d.
+    Draw box at 0 and minus 10 and 0 size 600 and 20 and 600 color "green".
+    Draw box at minus 200 and 40 and 120 size 50 and 80 and 50 color "brown".
+    Draw box at 200 and 50 and 100 size 50 and 100 and 50 color "brown".
+    Draw box at 0 and 60 and 290 size 120 and 120 and 30 color "gray".
+    Draw box at minus 180 and 35 and minus 160 size 45 and 70 and 45 color "orange".
+
+    Set gi to 1.
+    Repeat 4 times.
+        Set al to item gi of gem_alive.
+        If al is 1 then.
+            Set gx to item gi of gem_xs.
+            Set gz to item gi of gem_zs.
+            Draw box at gx and 24 and gz size 22 and 22 and 22 color "gold".
+        End if.
+        Add 1 to gi.
+    End loop.
+
+    Draw box at mon_x and 20 and mon_z size 32 and 40 and 32 color "red".
+    Draw box at px and py and pz size 26 and 40 and 26 color "blue".
+
+    Set hmsg to "Score:" plus score plus "| Gems:" plus gems_got plus "/ 4 | Lives:" plus lives.
+    Set label hud3d to hmsg.
+End function.
+
+On tick calling tick_3d.
+Show window.

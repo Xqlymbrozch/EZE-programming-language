@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EZE Programming Language (v0.5)</title>
+<style>
+  :root {
+    --bg: #0b1120;
+    --card: #111827;
+    --border: #1e293b;
+    --accent: #38bdf8;
+    --accent2: #818cf8;
+    --green: #34d399;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+  }
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 56px 20px;
+    text-align: center;
+  }
+  .badge {
+    display: inline-block;
+    background: rgba(56, 189, 248, 0.15);
+    color: var(--accent);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    padding: 4px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+  h1 { font-size: 44px; letter-spacing: -0.5px; color: #fff; }
+  h1 span { color: var(--accent); }
+  header p {
+    max-width: 720px;
+    margin: 14px auto 0;
+    color: var(--muted);
+    font-size: 18px;
+  }
+  .container { max-width: 1020px; margin: 0 auto; padding: 36px 20px 60px; }
+  h2 {
+    font-size: 24px;
+    color: #fff;
+    margin: 34px 0 14px;
+    padding-left: 12px;
+    border-left: 4px solid var(--accent);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-top: 14px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+  }
+  .card h3 { color: var(--accent); font-size: 16px; margin-bottom: 6px; }
+  .card p { color: var(--muted); font-size: 14px; }
+  pre {
+    background: #020617;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    overflow-x: auto;
+    font-family: "Fira Code", monospace;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #cbd5e1;
+    margin: 10px 0 18px;
+  }
+  .kw { color: #38bdf8; font-weight: 600; }
+  .str { color: #34d399; }
+  .note { color: #64748b; font-style: italic; }
+  .num { color: #f472b6; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+    background: var(--card);
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  th, td {
+    text-align: left;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+  th { background: #0f172a; color: var(--accent); }
+  code {
+    background: #1e293b;
+    padding: 2px 7px;
+    border-radius: 5px;
+    color: var(--green);
+    font-size: 13px;
+  }
+  footer {
+    text-align: center;
+    padding: 26px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 13px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="badge">Native Rust Engine &bull; C Compiler &bull; v0.5</div>
+  <h1><span>EZE</span> Programming Language</h1>
+  <p>এমন একটি সহজ ইংরেজি-ভিত্তিক প্রোগ্রামিং ভাষা, যেখানে জটিল সিম্বল ছাড়াই সাধারণ ইংরেজি বাক্য ও ফুলস্টপ (.) দিয়ে পূর্ণাঙ্গ প্রোগ্রাম, ওয়েব সার্ভার ও সফটওয়্যার তৈরি করা যায়।</p>
+</header>
+
+<div class="container">
+
+  <h2>১. EZE ভাষার মূল দর্শন ও শক্তি</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>সহজ ইংরেজি সিনট্যাক্স</h3>
+      <p>কোডের নিয়মে কোনো <code>=</code>, <code>;</code>, <code>{}</code> বা <code>()</code> লাগে না—শুধু ইংরেজি শব্দ আর বাক্যের শেষে ফুলস্টপ (<code>.</code>)।</p>
+    </div>
+    <div class="card">
+      <h3>১০০% Native Binary</h3>
+      <p>Rust দিয়ে তৈরি স্বতন্ত্র ইঞ্জিন—পিছনে Python ছাড়াই সরাসরি Linux-এ চলে।</p>
+    </div>
+    <div class="card">
+      <h3>Linux + Windows Compiler</h3>
+      <p><code>eze build</code> দিয়ে Linux Binary এবং <code>eze build-win</code> দিয়ে সরাসরি Windows <code>.exe</code> তৈরি হয়।</p>
+    </div>
+    <div class="card">
+      <h3>Web, JSON &amp; GC</h3>
+      <p>বিল্ট-ইন HTTP ওয়েব সার্ভার, ইন্টারনেট API (<code>Fetch</code>), JSON পার্সার এবং C রানটাইমে Mark-and-Sweep GC।</p>
+    </div>
+  </div>
+
+  <h2>২. কারিগরি আর্কিটেকচার (কিভাবে কাজ করে?)</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>1. Lexer (lexer.rs)</h3>
+      <p>কোডকে শব্দ, সংখ্যা, কোটেড টেক্সট ও ফুলস্টপে ভাগ করে এবং প্রতিটি লাইনের নম্বর ট্র্যাক করে।</p>
+    </div>
+    <div class="card">
+      <h3>2. Parser (parser.rs)</h3>
+      <p>বাক্য যাচাই করে <code>If</code>, <code>Repeat</code>, <code>For each</code>, <code>While</code>, <code>Define</code>, <code>Try</code> সহ AST তৈরি করে।</p>
+    </div>
+    <div class="card">
+      <h3>3. Interpreter (interpreter.rs)</h3>
+      <p>স্কোপড ভেরিয়েবল, ফাংশন, লিস্ট, অবজেক্ট, ফাইল সিস্টেম ও HTTP সার্ভার সরাসরি রান করে।</p>
+    </div>
+    <div class="card">
+      <h3>4. Compiler (compiler.rs)</h3>
+      <p>EZE কোডকে C কোডে অনুবাদ করে <code>gcc</code> / <code>mingw-w64</code> দিয়ে Standalone অ্যাপ বানায়।</p>
+    </div>
+  </div>
+
+  <h2>৩. সহজ কোড উদাহরণ (EZE Syntax)</h2>
+
+  <pre><span class="note">Note 1. ভেরিয়েবল, গণিত (BODMAS), এবং কোটেড টেক্সট</span>
+<span class="kw">Say</span> Welcome to EZE Language.
+<span class="kw">Set</span> name <span class="kw">to</span> <span class="str">"Dr. Arfan"</span>.
+<span class="kw">Set</span> price <span class="kw">to</span> <span class="num">10</span> <span class="kw">point</span> <span class="num">5</span>.
+<span class="kw">Set</span> total <span class="kw">to</span> <span class="kw">group</span> <span class="num">10</span> <span class="kw">plus</span> <span class="num">5</span> <span class="kw">ungroup</span> <span class="kw">times</span> <span class="num">2</span>.
+<span class="kw">Show</span> name.
+<span class="kw">Show</span> total.</pre>
+
+  <pre><span class="note">Note 2. শর্ত, লুপ এবং ফাংশন</span>
+<span class="kw">Define</span> check_pass <span class="kw">with</span> marks.
+    <span class="kw">If</span> marks <span class="kw">is greater than</span> <span class="num">49</span> <span class="kw">then</span>.
+        <span class="kw">Give back</span> <span class="str">"Passed"</span>.
+    <span class="kw">Otherwise</span>.
+        <span class="kw">Give back</span> <span class="str">"Failed"</span>.
+    <span class="kw">End if</span>.
+<span class="kw">End function</span>.
+
+<span class="kw">Call</span> check_pass <span class="kw">with</span> <span class="num">85</span> <span class="kw">into</span> result.
+<span class="kw">Show</span> result.</pre>
+
+  <pre><span class="note">Note 3. লিস্ট, অবজেক্ট, ইন্টারনেট API ও JSON</span>
+<span class="kw">Try</span>.
+    <span class="kw">Fetch site</span> jsonplaceholder typicode com <span class="kw">path</span> todos <span class="num">1</span> <span class="kw">into</span> raw.
+    <span class="kw">Parse json</span> raw <span class="kw">into</span> todo.
+    <span class="kw">Show</span> title <span class="kw">of</span> todo.
+<span class="kw">On net error</span>.
+    <span class="kw">Say</span> Internet not connected.
+<span class="kw">End try</span>.</pre>
+
+  <h2>৪. টার্মিনাল কমান্ড গাইড</h2>
+  <table>
+    <tr>
+      <th>কাজ</th>
+      <th>কমান্ড</th>
+    </tr>
+    <tr>
+      <td>EZE ফাইল রান করা (Interpreter)</td>
+      <td><code>eze app.eze</code></td>
+    </tr>
+    <tr>
+      <td>Linux Native অ্যাপ কম্পাইল করা</td>
+      <td><code>eze build app.eze my_app &amp;&amp; ./my_app</code></td>
+    </tr>
+    <tr>
+      <td>Windows (.exe) অ্যাপ তৈরি করা</td>
+      <td><code>eze build-win app.eze</code></td>
+    </tr>
+    <tr>
+      <td>লাইভ ইন্টার‍্যাক্টিভ কোডিং (REPL)</td>
+      <td><code>eze</code></td>
+    </tr>
+    <tr>
+      <td>অটোমেটেড টেস্ট চালানো</td>
+      <td><code>python3 tests/run_tests.py</code></td>
+    </tr>
+  </table>
+
+</div>
+
+<footer>
+  এই ওয়েবসাইটটি সরাসরি <strong>EZE Native Web Server</strong> (<code>docs_server.eze</code>) দ্বারা লোকালহোস্টে পরিবেশিত হচ্ছে!
+</footer>
+
+</body>
+</html>
