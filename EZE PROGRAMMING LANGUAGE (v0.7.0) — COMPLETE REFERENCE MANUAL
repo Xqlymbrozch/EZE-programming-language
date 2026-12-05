@@ -1,0 +1,240 @@
+====================================================================
+EZE PROGRAMMING LANGUAGE (v0.7.0) — COMPLETE REFERENCE MANUAL
+====================================================================
+
+1. CORE PHILOSOPHY & SYNTAX RULES
+--------------------------------------------------------------------
+1.1 Statements and Full Stops (.):
+- EZE does not use semicolons (;) or curly braces ({}). Every complete 
+  instruction is a plain English-like statement ending strictly with a full stop (.).
+- Why: To make reading and writing code feel like reading natural English.
+- Example: Say "Hello World.".
+
+1.2 Case-Insensitive Keywords:
+- All core keywords in EZE are case-insensitive. Say, say, and SAY mean the exact same thing.
+- Example:
+  Say "Hello.".
+  say "Hello.".
+
+
+2. COMMENTS
+--------------------------------------------------------------------
+- What: Notes written inside source code for humans, ignored by the computer.
+- Why: To document the purpose of code and explain complex logic.
+- How: Start a line with the keyword 'Note'.
+- Example:
+  Note This is a standard comment.
+  Set score to 100.
+
+
+3. VARIABLES & DATA TYPES
+--------------------------------------------------------------------
+3.1 Creating and Assigning Variables (Set ... to ...):
+- What: A named container in memory to store data.
+- How: Set <variable_name> to <value>.
+- Examples:
+  Set age to 21.
+  Set player_name to "Dr. Arfan".
+  Set pi to 3 point 14.
+  Set temperature to minus 10.
+
+3.2 Avoiding Conflicts ("...", text, value of):
+- How EZE distinguishes between literal text and variable names without symbols:
+  1. Use "..." quotes when text contains dots, spaces, or special punctuation.
+  2. Use 'text' keyword to force plain text.
+  3. Use 'value of' to explicitly fetch a variable's value.
+- Examples:
+  Set hello to 500.
+  Set msg1 to "hello".
+  Set msg2 to text hello world.
+  Set num to value of hello.
+
+
+4. INPUT & OUTPUT (I/O SYSTEM)
+--------------------------------------------------------------------
+- Say: Prints raw fixed text directly to the screen.
+- Show: Prints the evaluated value of a variable or expression.
+- Ask: Accepts any text input from the user.
+- Ask number: Accepts strictly numeric input from the user.
+- Example:
+  Say "=== Login Form ===".
+  Say "Enter your username:".
+  Ask username.
+  Say "Enter your age:".
+  Ask number user_age.
+  Show username.
+  Show user_age.
+
+
+5. MATH & CALCULATIONS (BODMAS PRECEDENCE)
+--------------------------------------------------------------------
+- Operators:
+  1. plus (Addition)
+  2. minus (Subtraction / Negative)
+  3. times (Multiplication)
+  4. divided by (Division)
+  5. modulo (Remainder)
+  6. group ... ungroup (Parentheses grouping)
+- Precedence: times, divided by, and modulo are evaluated first, followed by plus and minus.
+- Examples:
+  Set a to 10 plus 5 times 2.             Note Output: 20 (multiplication first)
+  Set b to group 10 plus 5 ungroup times 2. Note Output: 30 (with grouping)
+  Set rem to 17 modulo 5.                 Note Output: 2
+  Add 25 to score.
+  Subtract 15 from score.
+  Multiply score by 2.
+  Divide score by 4.
+
+
+6. CONDITIONS & LOGIC
+--------------------------------------------------------------------
+- Syntax: If, Otherwise if, Otherwise, End if.
+- Comparisons: is greater than (>), is less than (<), is equal to / is (==), is not (!=), contains, has.
+- Example:
+  Set marks to 75.
+  Set attendance to 85.
+  If marks is greater than 79 and attendance is greater than 80 then.
+      Say "Grade: A Plus".
+  Otherwise if marks is greater than 49 then.
+      Say "Grade: Passed".
+  Otherwise.
+      Say "Grade: Failed".
+  End if.
+
+  If group a is 1 or b is 2 ungroup and c is 3 then.
+      Say "Complex grouping works!".
+  End if.
+
+
+7. LOOPS (ITERATION)
+--------------------------------------------------------------------
+- Repeat <count> times. ... End loop.
+- While <condition> do. ... End loop.
+- For each <item> in <list>. ... End loop.
+- Controls: Stop loop. (break), Skip. (continue)
+- Example:
+  Repeat 3 times.
+      Say "Processing...".
+  End loop.
+
+  Set i to 0.
+  While i is less than 5 do.
+      Add 1 to i.
+      If i is 2 then.
+          Skip.
+      End if.
+      If i is 4 then.
+          Stop loop.
+      End if.
+      Show i.
+  End loop.
+
+  Create list fruits with "Apple" and "Banana".
+  For each f in fruits.
+      Show f.
+  End loop.
+
+
+8. FUNCTIONS & MODULES
+--------------------------------------------------------------------
+- Define <name> with <arg1> and <arg2>. ... End function.
+- Call <name> with <val1> and <val2> into <var>.
+- Give back <expr>. (return)
+- Use <module_name>. (import)
+- Call <func> from <module> with <args> into <var>.
+- Example:
+  Define calculate_bonus with salary and extra.
+      Set total to salary plus extra.
+      Give back total.
+  End function.
+
+  Call calculate_bonus with 1000 and 500 into final_pay.
+  Show final_pay.
+
+  Use math_lib.
+  Call helper_func from math_lib with 10 into res.
+
+
+9. LISTS, OBJECTS, & JSON
+--------------------------------------------------------------------
+9.1 Lists:
+  Create list scores with 90 and 85 and 95.
+  Put 100 into scores.
+  Show size of scores.
+  Show item 2 of scores.
+  Replace item 1 of scores with 99.
+  Remove item 3 from scores.
+
+9.2 Objects:
+  Create object student.
+  Set name of student to "Arfan".
+  Set score of student to 95.
+  Show name of student.
+  Set k to "score".
+  Get property k of student into s.
+  For each key in keys of student.
+      Show key.
+  End loop.
+
+9.3 JSON:
+  Make json from student into json_text.
+  Parse json json_text into restored_obj.
+  Show name of restored_obj.
+
+
+10. ERROR HANDLING (TRY / ON ERROR)
+--------------------------------------------------------------------
+- Try. ... On file error. / On math error. / On net error. / On error. ... End try.
+- Example:
+  Try.
+      Load file missing_database into data.
+  On file error.
+      Say "File not found!".
+      Show last_error.
+  End try.
+
+
+11. WEB SERVER & INTERNET CLIENT
+--------------------------------------------------------------------
+- Fetch site <domain> path <parts> into <var>.
+- Start server on port <port> saying <text>.
+- Start server on port <port> using <function>.
+- Example:
+  Try.
+      Fetch site jsonplaceholder typicode com path todos 1 into raw_json.
+      Parse json raw_json into todo.
+      Show title of todo.
+  On net error.
+      Say "Offline.".
+  End try.
+
+  Define web_handler.
+      Give back "Hello from EZE Web Server!".
+  End function.
+  Start server on port 8080 using web_handler.
+
+
+12. GUI & 2D/3D GAME ENGINES
+--------------------------------------------------------------------
+- Popup info <text>. | Popup error <text>. | Popup ask <prompt> into <var>.
+- Open window <title> size <w> by <h>.
+- Add label <id> saying <text>. | Set label <id> to <text>.
+- Add input <var> placeholder <text>. | Add password <var> placeholder <text>.
+- Add button <label> calling <func>.
+- Add canvas <id> size <w> by <h>. | Clear canvas. | Draw <kind> at <x> and <y>.
+- Add canvas3d <id> size <w> by <h>. | Clear 3d.
+- Set camera at <x> and <y> and <z> angle <yaw>.
+- Draw box at <x> and <y> and <z> size <w> and <h> and <d> color <color>.
+- Step forward <xv> and <zv> angle <yaw> by <dist>.
+- On tick calling <func>. | Show window. | Clear window. | Set theme <theme>.
+
+
+13. COMPILATION & CLI TOOLING
+--------------------------------------------------------------------
+- eze                         (Start interactive multi-line REPL)
+- eze <file.eze>              (Run an EZE program)
+- eze build <file> [out]      (Compile standalone Linux ELF executable)
+- eze build-win <file> [out]  (Cross-compile standalone Windows .exe)
+- eze --version               (Show version & diagnostics)
+- eze --help                  (Show CLI usage guide)
+====================================================================
